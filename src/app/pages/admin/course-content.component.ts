@@ -207,14 +207,16 @@ import { Module, Lesson, LessonContent } from "../../models";
                     <div class="flex items-center gap-4 mt-2 text-xs text-gray-500">
                       <span>
                         {{
-                          lesson.content[0]?.type === "video"
-                            ? "🎥 Video"
-                            : lesson.content[0]?.type === "text"
-                              ? "📝 Text"
-                              : lesson.content[0]?.type === "attachment"
-                                ? "📎 Attachment"
-                                : "🔗 Link"
-                        }}
+                        lesson.content[0]?.type === "video"
+                          ? "🎥 Video"
+                          : lesson.content[0]?.type === "text"
+                            ? "📝 Text"
+                            : lesson.content[0]?.type === "attachment"
+                              ? "📎 Attachment"
+                              : lesson.content[0]?.type === "link"
+                                ? "🔗 Link"
+                                : "❓ Other"
+                      }}
                       </span>
                       <span *ngIf="lesson.duration">{{ lesson.duration }} min</span>
                     </div>
