@@ -4,6 +4,7 @@ import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { UsersService } from "../../services/users.service";
 import { User } from "../../models";
+import { UserFormModalComponent } from "../../components/user-form-modal.component";
 
 @Component({
   selector: "app-admin-users",
