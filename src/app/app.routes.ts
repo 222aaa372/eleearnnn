@@ -47,6 +47,7 @@ export const routes: Routes = [
           { path: "dashboard", component: StudentDashboardComponent },
           { path: "courses", component: StudentCoursesComponent },
           { path: "courses/:id", component: StudentCourseDetailComponent },
+          { path: "quiz/:id", component: StudentQuizComponent },
           { path: "certificates", component: StudentCertificatesComponent },
           { path: "profile", component: StudentProfileComponent },
           { path: "settings", component: StudentSettingsComponent },
