@@ -10,6 +10,24 @@ import { AuthGuard } from "./guards/auth.guard";
 import { StudentGuard } from "./guards/student.guard";
 import { AdminGuard } from "./guards/admin.guard";
 
+// Student Components
+import { StudentCoursesComponent } from "./pages/student/courses.component";
+import { StudentCourseDetailComponent } from "./pages/student/course-detail.component";
+import { StudentCertificatesComponent } from "./pages/student/certificates.component";
+import { StudentProfileComponent } from "./pages/student/profile.component";
+import { StudentSettingsComponent } from "./pages/student/settings.component";
+
+// Admin Components
+import { AdminUsersComponent } from "./pages/admin/users.component";
+import { AdminCoursesComponent } from "./pages/admin/courses.component";
+import { AdminQuizzesComponent } from "./pages/admin/quizzes.component";
+import { AdminCategoriesComponent } from "./pages/admin/categories.component";
+import { AdminEnrollmentsComponent } from "./pages/admin/enrollments.component";
+import { AdminCertificatesComponent } from "./pages/admin/certificates.component";
+import { AdminNotificationsComponent } from "./pages/admin/notifications.component";
+import { AdminAnalyticsComponent } from "./pages/admin/analytics.component";
+import { AdminSettingsComponent } from "./pages/admin/settings.component";
+
 export const routes: Routes = [
   {
     path: "",
@@ -25,11 +43,11 @@ export const routes: Routes = [
         canActivate: [StudentGuard],
         children: [
           { path: "dashboard", component: StudentDashboardComponent },
-          { path: "courses", component: PlaceholderComponent },
-          { path: "courses/:id", component: PlaceholderComponent },
-          { path: "certificates", component: PlaceholderComponent },
-          { path: "profile", component: PlaceholderComponent },
-          { path: "settings", component: PlaceholderComponent },
+          { path: "courses", component: StudentCoursesComponent },
+          { path: "courses/:id", component: StudentCourseDetailComponent },
+          { path: "certificates", component: StudentCertificatesComponent },
+          { path: "profile", component: StudentProfileComponent },
+          { path: "settings", component: StudentSettingsComponent },
         ],
       },
 
@@ -39,30 +57,30 @@ export const routes: Routes = [
         canActivate: [AdminGuard],
         children: [
           { path: "dashboard", component: AdminDashboardComponent },
-          { path: "users", component: PlaceholderComponent },
-          { path: "courses", component: PlaceholderComponent },
+          { path: "users", component: AdminUsersComponent },
+          { path: "courses", component: AdminCoursesComponent },
           { path: "courses/:id", component: PlaceholderComponent },
           { path: "modules", component: PlaceholderComponent },
-          { path: "quizzes", component: PlaceholderComponent },
-          { path: "certificates", component: PlaceholderComponent },
-          { path: "analytics", component: PlaceholderComponent },
-          { path: "settings", component: PlaceholderComponent },
-          { path: "categories", component: PlaceholderComponent },
-          { path: "enrollments", component: PlaceholderComponent },
-          { path: "notifications", component: PlaceholderComponent },
+          { path: "quizzes", component: AdminQuizzesComponent },
+          { path: "certificates", component: AdminCertificatesComponent },
+          { path: "analytics", component: AdminAnalyticsComponent },
+          { path: "settings", component: AdminSettingsComponent },
+          { path: "categories", component: AdminCategoriesComponent },
+          { path: "enrollments", component: AdminEnrollmentsComponent },
+          { path: "notifications", component: AdminNotificationsComponent },
         ],
       },
 
       // Public Routes
-      { path: "courses", component: PlaceholderComponent },
+      { path: "courses", component: StudentCoursesComponent },
       {
         path: "profile",
-        component: PlaceholderComponent,
+        component: StudentProfileComponent,
         canActivate: [AuthGuard],
       },
       {
         path: "settings",
-        component: PlaceholderComponent,
+        component: StudentSettingsComponent,
         canActivate: [AuthGuard],
       },
 
