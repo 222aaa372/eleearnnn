@@ -16,6 +16,7 @@ import { StudentCourseDetailComponent } from "./pages/student/course-detail.comp
 import { StudentCertificatesComponent } from "./pages/student/certificates.component";
 import { StudentProfileComponent } from "./pages/student/profile.component";
 import { StudentSettingsComponent } from "./pages/student/settings.component";
+import { StudentQuizComponent } from "./pages/student/quiz.component";
 
 // Admin Components
 import { AdminUsersComponent } from "./pages/admin/users.component";
@@ -27,6 +28,7 @@ import { AdminCertificatesComponent } from "./pages/admin/certificates.component
 import { AdminNotificationsComponent } from "./pages/admin/notifications.component";
 import { AdminAnalyticsComponent } from "./pages/admin/analytics.component";
 import { AdminSettingsComponent } from "./pages/admin/settings.component";
+import { AdminCourseContentComponent } from "./pages/admin/course-content.component";
 
 export const routes: Routes = [
   {
