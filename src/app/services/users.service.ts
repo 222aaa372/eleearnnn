@@ -1,0 +1,179 @@
+import { Injectable } from "@angular/core";
+import { Observable, of } from "rxjs";
+import { User } from "../models";
+
+@Injectable({
+  providedIn: "root",
+})
+export class UsersService {
+  private users: User[] = [
+    {
+      id: "1",
+      email: "admin@lms.com",
+      firstName: "Admin",
+      lastName: "User",
+      role: "admin",
+      isActive: true,
+      createdAt: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000),
+      updatedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+    },
+    {
+      id: "2",
+      email: "john.doe@example.com",
+      firstName: "John",
+      lastName: "Doe",
+      role: "student",
+      isActive: true,
+      createdAt: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000),
+      updatedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+    },
+    {
+      id: "3",
+      email: "sarah.smith@example.com",
+      firstName: "Sarah",
+      lastName: "Smith",
+      role: "student",
+      isActive: true,
+      createdAt: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000),
+      updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+    },
+    {
+      id: "4",
+      email: "michael.johnson@example.com",
+      firstName: "Michael",
+      lastName: "Johnson",
+      role: "instructor",
+      isActive: true,
+      createdAt: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000),
+      updatedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+    },
+    {
+      id: "5",
+      email: "emma.wilson@example.com",
+      firstName: "Emma",
+      lastName: "Wilson",
+      role: "student",
+      isActive: false,
+      createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+      updatedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
+    },
+    {
+      id: "6",
+      email: "david.brown@example.com",
+      firstName: "David",
+      lastName: "Brown",
+      role: "student",
+      isActive: true,
+      createdAt: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000),
+      updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+    },
+    {
+      id: "7",
+      email: "lisa.anderson@example.com",
+      firstName: "Lisa",
+      lastName: "Anderson",
+      role: "instructor",
+      isActive: true,
+      createdAt: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000),
+      updatedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+    },
+    {
+      id: "8",
+      email: "james.martin@example.com",
+      firstName: "James",
+      lastName: "Martin",
+      role: "student",
+      isActive: true,
+      createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
+      updatedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+    },
+    {
+      id: "9",
+      email: "olivia.taylor@example.com",
+      firstName: "Olivia",
+      lastName: "Taylor",
+      role: "student",
+      isActive: true,
+      createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+      updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+    },
+    {
+      id: "10",
+      email: "robert.garcia@example.com",
+      firstName: "Robert",
+      lastName: "Garcia",
+      role: "student",
+      isActive: false,
+      createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+      updatedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+    },
+  ];
+
+  getUsers(): Observable<User[]> {
+    return of(this.users);
+  }
+
+  getUserById(id: string): Observable<User | undefined> {
+    return of(this.users.find((user) => user.id === id));
+  }
+
+  searchUsers(query: string): Observable<User[]> {
+    const lowercaseQuery = query.toLowerCase();
+    return of(
+      this.users.filter(
+        (user) =>
+          user.firstName.toLowerCase().includes(lowercaseQuery) ||
+          user.lastName.toLowerCase().includes(lowercaseQuery) ||
+          user.email.toLowerCase().includes(lowercaseQuery),
+      ),
+    );
+  }
+
+  getUsersByRole(role: string): Observable<User[]> {
+    return of(this.users.filter((user) => user.role === role));
+  }
+
+  toggleUserStatus(userId: string): Observable<User | null> {
+    const user = this.users.find((u) => u.id === userId);
+    if (user) {
+      user.isActive = !user.isActive;
+      user.updatedAt = new Date();
+    }
+    return of(user || null);
+  }
+
+  updateUser(id: string, updates: Partial<User>): Observable<User | null> {
+    const user = this.users.find((u) => u.id === id);
+    if (user) {
+      Object.assign(user, updates, { updatedAt: new Date() });
+    }
+    return of(user || null);
+  }
+
+  deleteUser(id: string): Observable<boolean> {
+    const index = this.users.findIndex((u) => u.id === id);
+    if (index > -1) {
+      this.users.splice(index, 1);
+      return of(true);
+    }
+    return of(false);
+  }
+
+  getStats(): Observable<{
+    totalUsers: number;
+    activeUsers: number;
+    inactiveUsers: number;
+    studentCount: number;
+    instructorCount: number;
+    adminCount: number;
+  }> {
+    return of({
+      totalUsers: this.users.length,
+      activeUsers: this.users.filter((u) => u.isActive).length,
+      inactiveUsers: this.users.filter((u) => !u.isActive).length,
+      studentCount: this.users.filter((u) => u.role === "student").length,
+      instructorCount: this.users.filter((u) => u.role === "instructor").length,
+      adminCount: this.users.filter((u) => u.role === "admin").length,
+    });
+  }
+}
