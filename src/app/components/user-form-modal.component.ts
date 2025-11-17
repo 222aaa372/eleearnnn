@@ -18,7 +18,9 @@ import { User } from "../models";
         (click)="$event.stopPropagation()"
       >
         <!-- Header -->
-        <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+        <div
+          class="px-6 py-4 border-b border-gray-200 flex items-center justify-between"
+        >
           <h2 class="text-xl font-bold text-gray-900">
             {{ isEditMode ? "Edit User" : "Add New User" }}
           </h2>
@@ -123,7 +125,10 @@ import { User } from "../models";
             </div>
 
             <!-- Error Message -->
-            <div *ngIf="errorMessage" class="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
+            <div
+              *ngIf="errorMessage"
+              class="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm"
+            >
               {{ errorMessage }}
             </div>
           </div>

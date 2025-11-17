@@ -34,7 +34,11 @@ import { User } from "../../models";
           >
           <a
             *ngIf="currentUser"
-            [routerLink]="currentUser.role === 'admin' ? '/admin/dashboard' : '/student/dashboard'"
+            [routerLink]="
+              currentUser.role === 'admin'
+                ? '/admin/dashboard'
+                : '/student/dashboard'
+            "
             class="text-gray-600 hover:text-gray-900 transition-colors"
           >
             {{ currentUser.role === "admin" ? "Admin" : "Dashboard" }}
@@ -67,7 +71,9 @@ import { User } from "../../models";
                 >
                   {{ (currentUser.firstName || "U").charAt(0) }}
                 </div>
-                <span class="hidden sm:inline">{{ currentUser.firstName }}</span>
+                <span class="hidden sm:inline">{{
+                  currentUser.firstName
+                }}</span>
               </a>
 
               <button

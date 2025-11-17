@@ -179,7 +179,11 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
                       <div
                         class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold text-sm"
                       >
-                        {{ (user.firstName.charAt(0) + user.lastName.charAt(0)).toUpperCase() }}
+                        {{
+                          (
+                            user.firstName.charAt(0) + user.lastName.charAt(0)
+                          ).toUpperCase()
+                        }}
                       </div>
                       <div>
                         <p class="font-medium text-gray-900">
@@ -198,10 +202,8 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
                   <td class="px-6 py-4 text-sm">
                     <span
                       [ngClass]="{
-                        'bg-purple-100 text-purple-700':
-                          user.role === 'admin',
-                        'bg-blue-100 text-blue-700':
-                          user.role === 'instructor',
+                        'bg-purple-100 text-purple-700': user.role === 'admin',
+                        'bg-blue-100 text-blue-700': user.role === 'instructor',
                         'bg-green-100 text-green-700': user.role === 'student',
                       }"
                       class="inline-block px-3 py-1 rounded-full text-xs font-semibold capitalize"
@@ -226,7 +228,7 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
                   <!-- Last Login -->
                   <td class="px-6 py-4 text-sm text-gray-600">
                     <span *ngIf="user.lastLogin; else noLogin">
-                      {{ user.lastLogin | date : "short" }}
+                      {{ user.lastLogin | date: "short" }}
                     </span>
                     <ng-template #noLogin>
                       <span class="text-gray-400 italic">Never</span>
@@ -236,7 +238,7 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
                   <!-- Last Logout -->
                   <td class="px-6 py-4 text-sm text-gray-600">
                     <span *ngIf="user.lastLogout; else noLogout">
-                      {{ user.lastLogout | date : "short" }}
+                      {{ user.lastLogout | date: "short" }}
                     </span>
                     <ng-template #noLogout>
                       <span class="text-gray-400 italic">Never</span>
@@ -258,10 +260,13 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
                         [ngClass]="{
                           'bg-green-100 text-green-700 hover:bg-green-200':
                             !user.isActive,
-                          'bg-orange-100 text-orange-700 hover:bg-orange-200': user.isActive,
+                          'bg-orange-100 text-orange-700 hover:bg-orange-200':
+                            user.isActive,
                         }"
                         class="px-3 py-1.5 rounded font-medium transition-colors text-xs"
-                        [title]="user.isActive ? 'Deactivate user' : 'Activate user'"
+                        [title]="
+                          user.isActive ? 'Deactivate user' : 'Activate user'
+                        "
                       >
                         {{ user.isActive ? "🔒 Deactivate" : "🔓 Activate" }}
                       </button>
@@ -297,7 +302,9 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
                 d="M12 4.354a4 4 0 110 5.292M15 21H3v-2a6 6 0 0112 0v2zm0 0h6v-2a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
               ></path>
             </svg>
-            <h3 class="mt-4 text-lg font-medium text-gray-900">No users found</h3>
+            <h3 class="mt-4 text-lg font-medium text-gray-900">
+              No users found
+            </h3>
             <p class="mt-2 text-gray-600">Try adjusting your filters</p>
           </div>
         </div>
@@ -547,10 +554,7 @@ export class AdminUsersComponent implements OnInit {
     }
   }
 
-  private showToast(
-    message: string,
-    type: "success" | "error",
-  ): void {
+  private showToast(message: string, type: "success" | "error"): void {
     if (type === "success") {
       this.successMessage = message;
       this.showSuccessToast = true;

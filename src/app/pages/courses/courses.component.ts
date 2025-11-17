@@ -12,7 +12,9 @@ import { Course, Category } from "../../models";
   template: `
     <div class="min-h-screen bg-gray-50">
       <!-- Header Section -->
-      <section class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-12">
+      <section
+        class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-12"
+      >
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 class="text-3xl md:text-4xl font-bold mb-4">
             Explore Our Courses
@@ -164,7 +166,9 @@ import { Course, Category } from "../../models";
                 class="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300"
               >
                 <!-- Thumbnail -->
-                <div class="relative h-40 bg-gradient-to-br from-blue-400 to-indigo-600 overflow-hidden">
+                <div
+                  class="relative h-40 bg-gradient-to-br from-blue-400 to-indigo-600 overflow-hidden"
+                >
                   <img
                     [src]="course.thumbnail"
                     [alt]="course.title"
@@ -208,7 +212,9 @@ import { Course, Category } from "../../models";
                   </p>
 
                   <!-- Stats -->
-                  <div class="grid grid-cols-2 gap-4 mb-4 pb-4 border-b border-gray-200">
+                  <div
+                    class="grid grid-cols-2 gap-4 mb-4 pb-4 border-b border-gray-200"
+                  >
                     <div>
                       <p class="text-xs text-gray-600">Enrollments</p>
                       <p class="text-lg font-bold text-gray-900">
@@ -377,7 +383,9 @@ export class CoursesComponent implements OnInit {
 
     switch (this.sortBy) {
       case "popular":
-        sorted.sort((a, b) => (b.enrollmentCount || 0) - (a.enrollmentCount || 0));
+        sorted.sort(
+          (a, b) => (b.enrollmentCount || 0) - (a.enrollmentCount || 0),
+        );
         break;
       case "rating":
         sorted.sort((a, b) => (b.rating || 0) - (a.rating || 0));
@@ -398,6 +406,7 @@ export class CoursesComponent implements OnInit {
 
   handleImageError(event: Event): void {
     const img = event.target as HTMLImageElement;
-    img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23ddd' width='400' height='300'/%3E%3C/svg%3E";
+    img.src =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23ddd' width='400' height='300'/%3E%3C/svg%3E";
   }
 }
