@@ -15,7 +15,7 @@ import { RouterModule } from '@angular/router';
           </svg>
         </div>
 
-        <h1 class="text-4xl font-bold text-gray-900 mb-4">{{ pageTitle }}</h1>
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">{{ pageTitle || 'Coming Soon' }}</h1>
         <p class="text-xl text-gray-600 mb-8">This page is coming soon!</p>
 
         <div class="bg-white rounded-xl shadow-sm p-8 mb-8">
