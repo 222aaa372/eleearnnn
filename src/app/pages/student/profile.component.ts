@@ -59,7 +59,7 @@ import { User } from "../../models";
                 <div
                   class="w-24 h-24 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white font-bold text-3xl mx-auto mb-4"
                 >
-                  {{ currentUser?.firstName.charAt(0) }}
+                  {{ currentUser?.firstName?.[0] ?? 'U' }}
                 </div>
                 <label class="text-sm text-blue-600 hover:text-blue-700 cursor-pointer font-medium">
                   Upload Photo
