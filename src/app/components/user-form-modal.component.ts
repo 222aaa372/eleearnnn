@@ -23,7 +23,7 @@ import { User } from "../models";
             {{ isEditMode ? "Edit User" : "Add New User" }}
           </h2>
           <button
-            (click)="close()"
+            (click)="closeModal()"
             class="text-gray-500 hover:text-gray-700 transition-colors"
           >
             <svg
