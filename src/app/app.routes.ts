@@ -11,6 +11,7 @@ import { PlaceholderComponent } from "./pages/placeholder.component";
 import { AuthGuard } from "./guards/auth.guard";
 import { StudentGuard } from "./guards/student.guard";
 import { AdminGuard } from "./guards/admin.guard";
+import { AdminUsersComponent as AdminUsersComp } from "./pages/admin/users.component";
 
 export const routes: Routes = [
   {
