@@ -280,11 +280,76 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
         </div>
       </div>
     </div>
+
+    <!-- User Form Modal -->
+    <app-user-form-modal
+      [isOpen]="showFormModal"
+      [editingUser]="selectedUserForEdit"
+      (close)="closeFormModal()"
+      (submit)="handleFormSubmit($event)"
+    ></app-user-form-modal>
+
+    <!-- Success Toast -->
+    <div
+      *ngIf="showSuccessToast"
+      class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 z-40 animate-fade-in"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 13l4 4L19 7"
+        ></path>
+      </svg>
+      <span>{{ successMessage }}</span>
+    </div>
+
+    <!-- Error Toast -->
+    <div
+      *ngIf="showErrorToast"
+      class="fixed bottom-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 z-40 animate-fade-in"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"
+        ></path>
+      </svg>
+      <span>{{ errorMessage }}</span>
+    </div>
   `,
   styles: [
     `
       :host {
         display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(1rem);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-fade-in {
+        animation: fadeIn 0.3s ease-out;
       }
     `,
   ],
