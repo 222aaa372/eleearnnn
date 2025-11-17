@@ -438,26 +438,108 @@ export class AdminUsersComponent implements OnInit {
   }
 
   openAddUserDialog(): void {
-    alert("Add user dialog would open here");
+    this.selectedUserForEdit = null;
+    this.showFormModal = true;
   }
 
   editUser(user: User): void {
-    alert(`Edit dialog for ${user.firstName} ${user.lastName} would open here`);
+    this.selectedUserForEdit = user;
+    this.showFormModal = true;
+  }
+
+  closeFormModal(): void {
+    this.showFormModal = false;
+    this.selectedUserForEdit = null;
+  }
+
+  handleFormSubmit(formData: Partial<User>): void {
+    if (this.selectedUserForEdit) {
+      this.usersService
+        .updateUser(this.selectedUserForEdit.id, formData)
+        .subscribe({
+          next: (updatedUser) => {
+            this.showToast(
+              `User ${updatedUser?.firstName} ${updatedUser?.lastName} updated successfully!`,
+              "success",
+            );
+            this.loadUsers();
+            this.loadStats();
+          },
+          error: () => {
+            this.showToast("Failed to update user. Please try again.", "error");
+          },
+        });
+    } else {
+      const newUser: User = {
+        id: Date.now().toString(),
+        email: formData.email || "",
+        firstName: formData.firstName || "",
+        lastName: formData.lastName || "",
+        role: formData.role || "student",
+        isActive: formData.isActive ?? true,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+      this.users.push(newUser);
+      this.showToast(
+        `User ${formData.firstName} ${formData.lastName} added successfully!`,
+        "success",
+      );
+      this.loadUsers();
+      this.loadStats();
+    }
   }
 
   toggleUserStatus(user: User): void {
     this.usersService.toggleUserStatus(user.id).subscribe(() => {
       user.isActive = !user.isActive;
+      this.showToast(
+        `User ${user.isActive ? "activated" : "deactivated"} successfully!`,
+        "success",
+      );
       this.loadStats();
     });
   }
 
   deleteUser(userId: string): void {
-    if (confirm("Are you sure you want to delete this user?")) {
-      this.usersService.deleteUser(userId).subscribe(() => {
-        this.loadUsers();
-        this.loadStats();
+    const user = this.users.find((u) => u.id === userId);
+    if (
+      confirm(
+        `Are you sure you want to delete ${user?.firstName} ${user?.lastName}? This action cannot be undone.`,
+      )
+    ) {
+      this.usersService.deleteUser(userId).subscribe({
+        next: () => {
+          this.showToast(
+            `User ${user?.firstName} ${user?.lastName} deleted successfully!`,
+            "success",
+          );
+          this.loadUsers();
+          this.loadStats();
+        },
+        error: () => {
+          this.showToast("Failed to delete user. Please try again.", "error");
+        },
       });
+    }
+  }
+
+  private showToast(
+    message: string,
+    type: "success" | "error",
+  ): void {
+    if (type === "success") {
+      this.successMessage = message;
+      this.showSuccessToast = true;
+      setTimeout(() => {
+        this.showSuccessToast = false;
+      }, 3000);
+    } else {
+      this.errorMessage = message;
+      this.showErrorToast = true;
+      setTimeout(() => {
+        this.showErrorToast = false;
+      }, 3000);
     }
   }
 }
