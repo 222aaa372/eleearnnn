@@ -9,7 +9,7 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
 @Component({
   selector: "app-admin-users",
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, UserFormModalComponent],
   template: `
     <div class="min-h-screen bg-gray-50">
       <!-- Header -->
