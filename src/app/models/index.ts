@@ -12,6 +12,8 @@ export interface User {
   isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
+  lastLogin?: Date;
+  lastLogout?: Date;
 }
 
 export interface AuthResponse {
