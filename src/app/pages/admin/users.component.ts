@@ -223,9 +223,24 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
                     </span>
                   </td>
 
-                  <!-- Joined Date -->
+                  <!-- Last Login -->
                   <td class="px-6 py-4 text-sm text-gray-600">
-                    {{ user.createdAt | date : "short" }}
+                    <span *ngIf="user.lastLogin; else noLogin">
+                      {{ user.lastLogin | date : "short" }}
+                    </span>
+                    <ng-template #noLogin>
+                      <span class="text-gray-400 italic">Never</span>
+                    </ng-template>
+                  </td>
+
+                  <!-- Last Logout -->
+                  <td class="px-6 py-4 text-sm text-gray-600">
+                    <span *ngIf="user.lastLogout; else noLogout">
+                      {{ user.lastLogout | date : "short" }}
+                    </span>
+                    <ng-template #noLogout>
+                      <span class="text-gray-400 italic">Never</span>
+                    </ng-template>
                   </td>
 
                   <!-- Actions -->
@@ -233,26 +248,29 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
                     <div class="flex items-center gap-2">
                       <button
                         (click)="editUser(user)"
-                        class="px-3 py-1 text-blue-600 hover:text-blue-700 font-medium transition-colors"
+                        class="px-3 py-1.5 text-blue-600 bg-blue-50 hover:bg-blue-100 rounded font-medium transition-colors text-xs"
+                        title="Edit user details"
                       >
-                        Edit
+                        ✎ Edit
                       </button>
                       <button
                         (click)="toggleUserStatus(user)"
                         [ngClass]="{
-                          'text-green-600 hover:text-green-700':
+                          'bg-green-100 text-green-700 hover:bg-green-200':
                             !user.isActive,
-                          'text-orange-600 hover:text-orange-700': user.isActive,
+                          'bg-orange-100 text-orange-700 hover:bg-orange-200': user.isActive,
                         }"
-                        class="px-3 py-1 font-medium transition-colors"
+                        class="px-3 py-1.5 rounded font-medium transition-colors text-xs"
+                        [title]="user.isActive ? 'Deactivate user' : 'Activate user'"
                       >
-                        {{ user.isActive ? "Deactivate" : "Activate" }}
+                        {{ user.isActive ? "🔒 Deactivate" : "🔓 Activate" }}
                       </button>
                       <button
                         (click)="deleteUser(user.id)"
-                        class="px-3 py-1 text-red-600 hover:text-red-700 font-medium transition-colors"
+                        class="px-3 py-1.5 text-red-600 bg-red-50 hover:bg-red-100 rounded font-medium transition-colors text-xs"
+                        title="Delete user permanently"
                       >
-                        Delete
+                        🗑 Delete
                       </button>
                     </div>
                   </td>
