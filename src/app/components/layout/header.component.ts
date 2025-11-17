@@ -9,7 +9,7 @@ import { User } from '../../models';
   standalone: true,
   imports: [CommonModule, RouterModule],
   template: `
-    <header class="bg-white shadow-sm sticky top-0 z-50">
+    <header class="bg-white shadow-sm sticky top-0 z-40">
       <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <!-- Logo -->
         <div class="flex items-center gap-2">
