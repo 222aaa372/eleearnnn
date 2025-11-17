@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule, Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-import { AuthService } from '../../services/auth.service';
+import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { RouterModule, Router } from "@angular/router";
+import { FormsModule } from "@angular/forms";
+import { AuthService } from "../../services/auth.service";
 
 @Component({
-  selector: 'app-login',
+  selector: "app-login",
   standalone: true,
   imports: [CommonModule, RouterModule, FormsModule],
   template: `
@@ -99,42 +99,47 @@ import { AuthService } from '../../services/auth.service';
       </div>
     </div>
   `,
-  styles: [`
-    :host {
-      display: block;
-    }
-  `]
+  styles: [
+    `
+      :host {
+        display: block;
+      }
+    `,
+  ],
 })
 export class LoginComponent {
-  email = '';
-  password = '';
+  email = "";
+  password = "";
   isLoading = false;
-  errorMessage = '';
+  errorMessage = "";
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+  ) {}
 
   login(): void {
     if (!this.email || !this.password) {
-      this.errorMessage = 'Please fill in all fields';
+      this.errorMessage = "Please fill in all fields";
       return;
     }
 
     this.isLoading = true;
-    this.errorMessage = '';
+    this.errorMessage = "";
 
     this.authService.login(this.email, this.password).subscribe({
       next: (response) => {
         const user = response.user;
-        if (user.role === 'admin') {
-          this.router.navigate(['/admin/dashboard']);
+        if (user.role === "admin") {
+          this.router.navigate(["/admin/dashboard"]);
         } else {
-          this.router.navigate(['/student/dashboard']);
+          this.router.navigate(["/student/dashboard"]);
         }
       },
       error: () => {
         this.isLoading = false;
-        this.errorMessage = 'Invalid email or password';
-      }
+        this.errorMessage = "Invalid email or password";
+      },
     });
   }
 }

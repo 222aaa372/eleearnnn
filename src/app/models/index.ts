@@ -1,5 +1,5 @@
 // User Models
-export type UserRole = 'admin' | 'student' | 'instructor';
+export type UserRole = "admin" | "student" | "instructor";
 
 export interface User {
   id: string;
@@ -34,7 +34,7 @@ export interface Course {
   description: string;
   thumbnail?: string;
   category: Category;
-  difficulty: 'beginner' | 'intermediate' | 'advanced';
+  difficulty: "beginner" | "intermediate" | "advanced";
   instructor?: User;
   tags: string[];
   requirements?: string[];
@@ -72,7 +72,7 @@ export interface Lesson {
 }
 
 export interface LessonContent {
-  type: 'video' | 'text' | 'attachment' | 'link';
+  type: "video" | "text" | "attachment" | "link";
   title?: string;
   content: string; // URL or text content
   order: number;
@@ -95,7 +95,11 @@ export interface Quiz {
   updatedAt: Date;
 }
 
-export type QuestionType = 'single_choice' | 'multiple_choice' | 'true_false' | 'short_answer';
+export type QuestionType =
+  | "single_choice"
+  | "multiple_choice"
+  | "true_false"
+  | "short_answer";
 
 export interface Question {
   id: string;
@@ -123,7 +127,7 @@ export interface Enrollment {
   completedAt?: Date;
   expiresAt?: Date;
   progress: number;
-  status: 'active' | 'completed' | 'expired';
+  status: "active" | "completed" | "expired";
   lessonProgress: LessonProgress[];
 }
 
@@ -159,14 +163,14 @@ export interface CertificateField {
   y: number;
   fontSize: number;
   fontFamily: string;
-  type: 'name' | 'date' | 'course' | 'score';
+  type: "name" | "date" | "course" | "score";
 }
 
 // Notification Models
 export interface Notification {
   id: string;
   recipientId: string;
-  type: 'announcement' | 'enrollment' | 'completion' | 'system';
+  type: "announcement" | "enrollment" | "completion" | "system";
   title: string;
   message: string;
   isRead: boolean;

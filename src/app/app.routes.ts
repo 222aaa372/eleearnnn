@@ -1,65 +1,73 @@
-import { Routes } from '@angular/router';
-import { MainLayoutComponent } from './components/layout/main-layout.component';
-import { HomeComponent } from './pages/home.component';
-import { LoginComponent } from './pages/auth/login.component';
-import { SignupComponent } from './pages/auth/signup.component';
-import { StudentDashboardComponent } from './pages/student/dashboard.component';
-import { AdminDashboardComponent } from './pages/admin/dashboard.component';
-import { PlaceholderComponent } from './pages/placeholder.component';
-import { AuthGuard } from './guards/auth.guard';
-import { StudentGuard } from './guards/student.guard';
-import { AdminGuard } from './guards/admin.guard';
+import { Routes } from "@angular/router";
+import { MainLayoutComponent } from "./components/layout/main-layout.component";
+import { HomeComponent } from "./pages/home.component";
+import { LoginComponent } from "./pages/auth/login.component";
+import { SignupComponent } from "./pages/auth/signup.component";
+import { StudentDashboardComponent } from "./pages/student/dashboard.component";
+import { AdminDashboardComponent } from "./pages/admin/dashboard.component";
+import { PlaceholderComponent } from "./pages/placeholder.component";
+import { AuthGuard } from "./guards/auth.guard";
+import { StudentGuard } from "./guards/student.guard";
+import { AdminGuard } from "./guards/admin.guard";
 
 export const routes: Routes = [
   {
-    path: '',
+    path: "",
     component: MainLayoutComponent,
     children: [
-      { path: '', component: HomeComponent },
-      { path: 'login', component: LoginComponent },
-      { path: 'signup', component: SignupComponent },
+      { path: "", component: HomeComponent },
+      { path: "login", component: LoginComponent },
+      { path: "signup", component: SignupComponent },
 
       // Student Routes
       {
-        path: 'student',
+        path: "student",
         canActivate: [StudentGuard],
         children: [
-          { path: 'dashboard', component: StudentDashboardComponent },
-          { path: 'courses', component: PlaceholderComponent },
-          { path: 'courses/:id', component: PlaceholderComponent },
-          { path: 'certificates', component: PlaceholderComponent },
-          { path: 'profile', component: PlaceholderComponent },
-          { path: 'settings', component: PlaceholderComponent },
-        ]
+          { path: "dashboard", component: StudentDashboardComponent },
+          { path: "courses", component: PlaceholderComponent },
+          { path: "courses/:id", component: PlaceholderComponent },
+          { path: "certificates", component: PlaceholderComponent },
+          { path: "profile", component: PlaceholderComponent },
+          { path: "settings", component: PlaceholderComponent },
+        ],
       },
 
       // Admin Routes
       {
-        path: 'admin',
+        path: "admin",
         canActivate: [AdminGuard],
         children: [
-          { path: 'dashboard', component: AdminDashboardComponent },
-          { path: 'users', component: PlaceholderComponent },
-          { path: 'courses', component: PlaceholderComponent },
-          { path: 'courses/:id', component: PlaceholderComponent },
-          { path: 'modules', component: PlaceholderComponent },
-          { path: 'quizzes', component: PlaceholderComponent },
-          { path: 'certificates', component: PlaceholderComponent },
-          { path: 'analytics', component: PlaceholderComponent },
-          { path: 'settings', component: PlaceholderComponent },
-          { path: 'categories', component: PlaceholderComponent },
-          { path: 'enrollments', component: PlaceholderComponent },
-          { path: 'notifications', component: PlaceholderComponent },
-        ]
+          { path: "dashboard", component: AdminDashboardComponent },
+          { path: "users", component: PlaceholderComponent },
+          { path: "courses", component: PlaceholderComponent },
+          { path: "courses/:id", component: PlaceholderComponent },
+          { path: "modules", component: PlaceholderComponent },
+          { path: "quizzes", component: PlaceholderComponent },
+          { path: "certificates", component: PlaceholderComponent },
+          { path: "analytics", component: PlaceholderComponent },
+          { path: "settings", component: PlaceholderComponent },
+          { path: "categories", component: PlaceholderComponent },
+          { path: "enrollments", component: PlaceholderComponent },
+          { path: "notifications", component: PlaceholderComponent },
+        ],
       },
 
       // Public Routes
-      { path: 'courses', component: PlaceholderComponent },
-      { path: 'profile', component: PlaceholderComponent, canActivate: [AuthGuard] },
-      { path: 'settings', component: PlaceholderComponent, canActivate: [AuthGuard] },
+      { path: "courses", component: PlaceholderComponent },
+      {
+        path: "profile",
+        component: PlaceholderComponent,
+        canActivate: [AuthGuard],
+      },
+      {
+        path: "settings",
+        component: PlaceholderComponent,
+        canActivate: [AuthGuard],
+      },
 
       // Catch-all for unmatched routes
-      { path: '**', redirectTo: '' }
-    ]
-  }
+      { path: "**", redirectTo: "" },
+    ],
+  },
 ];
