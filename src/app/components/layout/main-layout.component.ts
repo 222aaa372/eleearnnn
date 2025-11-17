@@ -8,22 +8,12 @@ import { HeaderComponent } from './header.component';
   standalone: true,
   imports: [CommonModule, RouterModule, HeaderComponent],
   template: `
-    <div class="w-full h-full flex flex-col bg-gray-50">
-      <div class="bg-white shadow-sm sticky top-0 z-40">
-        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a routerLink="/" class="flex items-center gap-2">
-            <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-blue-800 rounded-lg flex items-center justify-center text-white font-bold">
-              L
-            </div>
-            <span class="text-xl font-bold text-gray-900 hidden sm:inline">LMS</span>
-          </a>
-          <div class="text-gray-600">Menu Items</div>
-        </nav>
-      </div>
-      <main class="flex-1 w-full overflow-auto">
+    <div class="w-full min-h-screen flex flex-col bg-gray-50">
+      <app-header></app-header>
+      <main class="flex-1">
         <router-outlet></router-outlet>
       </main>
-      <footer class="bg-gray-900 text-gray-300 py-12 w-full">
+      <footer class="bg-gray-900 text-gray-300 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
@@ -65,7 +55,7 @@ import { HeaderComponent } from './header.component';
     :host {
       display: block;
       width: 100%;
-      height: 100%;
+      min-height: 100%;
     }
   `]
 })
