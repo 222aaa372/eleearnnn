@@ -154,7 +154,12 @@ import { UserFormModalComponent } from "../../components/user-form-modal.compone
                   <th
                     class="px-6 py-4 text-left text-sm font-semibold text-gray-900"
                   >
-                    Joined
+                    Last Login
+                  </th>
+                  <th
+                    class="px-6 py-4 text-left text-sm font-semibold text-gray-900"
+                  >
+                    Last Logout
                   </th>
                   <th
                     class="px-6 py-4 text-left text-sm font-semibold text-gray-900"
