@@ -6,6 +6,11 @@ import { HttpClientModule } from '@angular/common/http';
   selector: 'app-root',
   imports: [RouterOutlet, HttpClientModule],
   template: `<router-outlet></router-outlet>`,
-  styleUrl: './app.css'
+  styles: [`
+    :host {
+      display: block;
+      height: 100%;
+    }
+  `]
 })
 export class App {}
