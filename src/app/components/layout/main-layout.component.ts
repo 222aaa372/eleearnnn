@@ -10,7 +10,7 @@ import { HeaderComponent } from './header.component';
   template: `
     <div class="w-full min-h-screen flex flex-col bg-gray-50">
       <app-header></app-header>
-      <main class="flex-1 w-full">
+      <main class="flex-1 w-full bg-white">
         <router-outlet></router-outlet>
       </main>
       <footer class="bg-gray-900 text-gray-300 py-12">
