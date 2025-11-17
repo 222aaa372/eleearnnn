@@ -56,7 +56,7 @@ import { Quiz, Question } from "../../models";
             <!-- Question -->
             <div class="mb-6">
               <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-3">
-                Question {{ i + 1 }} of {{ quiz?.questions.length }}
+                Question {{ i + 1 }} of {{ quiz?.questions?.length ?? 0 }}
               </span>
               <h2 class="text-xl font-bold text-gray-900">
                 {{ question.question }}
