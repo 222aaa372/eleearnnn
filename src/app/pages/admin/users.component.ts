@@ -370,6 +370,16 @@ export class AdminUsersComponent implements OnInit {
   selectedRole: string = "";
   selectedStatus: string = "";
 
+  // Form Modal
+  showFormModal = false;
+  selectedUserForEdit: User | null = null;
+
+  // Toasts
+  showSuccessToast = false;
+  showErrorToast = false;
+  successMessage = "";
+  errorMessage = "";
+
   constructor(private usersService: UsersService) {}
 
   ngOnInit(): void {
