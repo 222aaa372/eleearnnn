@@ -1,6 +1,8 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";
+import { RouterModule, Router } from "@angular/router";
+import { AuthService } from "../../services/auth.service";
+import { User } from "../../models";
 
 @Component({
   selector: "app-header",
@@ -31,24 +33,51 @@ import { RouterModule } from "@angular/router";
             >Courses</a
           >
           <a
-            routerLink="/admin/dashboard"
+            *ngIf="currentUser"
+            [routerLink]="currentUser.role === 'admin' ? '/admin/dashboard' : '/student/dashboard'"
             class="text-gray-600 hover:text-gray-900 transition-colors"
-            >Admin</a
           >
+            {{ currentUser.role === "admin" ? "Admin" : "Dashboard" }}
+          </a>
         </div>
 
         <!-- Right side: Auth -->
         <div class="flex items-center gap-4">
-          <a
-            routerLink="/login"
-            class="px-4 py-2 text-blue-600 hover:text-blue-700 font-medium transition-colors"
-            >Login</a
-          >
-          <a
-            routerLink="/signup"
-            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
-            >Sign Up</a
-          >
+          <ng-container *ngIf="!currentUser">
+            <a
+              routerLink="/login"
+              class="px-4 py-2 text-blue-600 hover:text-blue-700 font-medium transition-colors"
+              >Login</a
+            >
+            <a
+              routerLink="/signup"
+              class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+              >Sign Up</a
+            >
+          </ng-container>
+
+          <ng-container *ngIf="currentUser">
+            <div class="flex items-center gap-3">
+              <a
+                routerLink="/profile"
+                class="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-900 transition-colors font-medium"
+              >
+                <div
+                  class="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold"
+                >
+                  {{ (currentUser.firstName || "U").charAt(0) }}
+                </div>
+                <span class="hidden sm:inline">{{ currentUser.firstName }}</span>
+              </a>
+
+              <button
+                (click)="logout()"
+                class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium"
+              >
+                Logout
+              </button>
+            </div>
+          </ng-container>
         </div>
       </nav>
     </header>
@@ -61,4 +90,21 @@ import { RouterModule } from "@angular/router";
     `,
   ],
 })
-export class HeaderComponent {}
+export class HeaderComponent implements OnInit {
+  currentUser: User | null = null;
+
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+  ) {}
+
+  ngOnInit(): void {
+    this.authService.currentUser$.subscribe((user) => {
+      this.currentUser = user;
+    });
+  }
+
+  logout(): void {
+    this.authService.logout();
+  }
+}
