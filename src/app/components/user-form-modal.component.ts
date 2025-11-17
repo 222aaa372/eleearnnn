@@ -132,7 +132,7 @@ import { User } from "../models";
           <div class="flex gap-3 mt-6">
             <button
               type="button"
-              (click)="close()"
+              (click)="closeModal()"
               class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:border-gray-400 transition-colors font-medium"
             >
               Cancel
