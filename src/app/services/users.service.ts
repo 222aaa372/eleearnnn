@@ -16,6 +16,8 @@ export class UsersService {
       isActive: true,
       createdAt: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000),
       updatedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(Date.now() - 30 * 60 * 1000),
+      lastLogout: new Date(Date.now() - 25 * 60 * 1000),
     },
     {
       id: "2",
