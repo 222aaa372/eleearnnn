@@ -31,7 +31,7 @@ import { Quiz, Question } from "../../models";
             <div class="text-center">
               <p class="text-sm text-gray-600">Questions</p>
               <p class="text-2xl font-bold text-gray-900">
-                {{ quiz?.questions.length }}
+                {{ quiz?.questions?.length ?? 0 }}
               </p>
             </div>
             <div class="text-center">
