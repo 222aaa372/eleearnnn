@@ -28,6 +28,8 @@ export class UsersService {
       isActive: true,
       createdAt: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000),
       updatedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(Date.now() - 2 * 60 * 60 * 1000),
+      lastLogout: new Date(Date.now() - 1 * 60 * 60 * 1000),
     },
     {
       id: "3",
@@ -38,6 +40,8 @@ export class UsersService {
       isActive: true,
       createdAt: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000),
       updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(Date.now() - 5 * 60 * 60 * 1000),
+      lastLogout: new Date(Date.now() - 4 * 60 * 60 * 1000),
     },
     {
       id: "4",
@@ -48,6 +52,8 @@ export class UsersService {
       isActive: true,
       createdAt: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000),
       updatedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(Date.now() - 12 * 60 * 60 * 1000),
+      lastLogout: new Date(Date.now() - 11 * 60 * 60 * 1000),
     },
     {
       id: "5",
@@ -58,6 +64,8 @@ export class UsersService {
       isActive: false,
       createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
       updatedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+      lastLogout: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
     },
     {
       id: "6",
@@ -68,6 +76,8 @@ export class UsersService {
       isActive: true,
       createdAt: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000),
       updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(Date.now() - 6 * 60 * 60 * 1000),
+      lastLogout: new Date(Date.now() - 5 * 60 * 60 * 1000),
     },
     {
       id: "7",
@@ -78,6 +88,8 @@ export class UsersService {
       isActive: true,
       createdAt: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000),
       updatedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(Date.now() - 20 * 60 * 60 * 1000),
+      lastLogout: new Date(Date.now() - 19 * 60 * 60 * 1000),
     },
     {
       id: "8",
@@ -88,6 +100,8 @@ export class UsersService {
       isActive: true,
       createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
       updatedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(Date.now() - 8 * 60 * 60 * 1000),
+      lastLogout: new Date(Date.now() - 7 * 60 * 60 * 1000),
     },
     {
       id: "9",
@@ -98,6 +112,8 @@ export class UsersService {
       isActive: true,
       createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
       updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(Date.now() - 3 * 60 * 60 * 1000),
+      lastLogout: new Date(Date.now() - 2 * 60 * 60 * 1000),
     },
     {
       id: "10",
@@ -108,6 +124,8 @@ export class UsersService {
       isActive: false,
       createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
       updatedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+      lastLogout: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
     },
   ];
 
