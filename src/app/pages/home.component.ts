@@ -203,9 +203,13 @@ import { AuthService } from '../services/auth.service';
   `]
 })
 export class HomeComponent {
-  currentUser: any;
+  currentUser: any = null;
 
   constructor(private authService: AuthService) {
-    this.currentUser = this.authService.getCurrentUser();
+    try {
+      this.currentUser = this.authService.getCurrentUser();
+    } catch (e) {
+      this.currentUser = null;
+    }
   }
 }
