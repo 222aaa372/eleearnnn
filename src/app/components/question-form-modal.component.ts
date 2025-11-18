@@ -441,7 +441,7 @@ export class QuestionFormModalComponent implements OnChanges {
 
     const questionToSubmit: Question = {
       id: this.editingQuestion?.id || Date.now().toString(),
-      quizId: this.editingQuestion?.quizId || "",
+      quizIds: this.editingQuestion?.quizIds,
       type: this.formData.type as QuestionType,
       question: this.formData.question!,
       options: this.formData.options,
