@@ -202,6 +202,7 @@ export class CourseFormModalComponent implements OnInit {
   @Output() submit = new EventEmitter<Partial<Course>>();
 
   categories: Category[] = [];
+  categoryId: string = "";
   formData: Partial<Course> = {
     title: "",
     description: "",
