@@ -227,6 +227,7 @@ export class CourseFormModalComponent implements OnInit {
         this.formData = {
           ...this.editingCourse,
         };
+        this.categoryId = this.editingCourse.category?.id || "";
         this.tagsInput = this.editingCourse.tags?.join(", ") || "";
         this.requirementsInput =
           this.editingCourse.requirements?.join("\n") || "";
