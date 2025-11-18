@@ -253,7 +253,7 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
               </thead>
               <tbody class="divide-y divide-gray-200">
                 <tr
-                  *ngFor="let question of quiz?.questions; let i = index"
+                  *ngFor="let question of quiz?.questions || []; let i = index"
                   class="hover:bg-gray-50 transition-colors"
                 >
                   <td class="px-6 py-4 text-sm font-semibold text-gray-600">{{ i + 1 }}</td>
