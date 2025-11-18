@@ -223,7 +223,12 @@ export class QuestionListModalComponent implements OnChanges {
   handleQuestionSubmit(question: Question): void {
     if (!this.quiz) return;
 
-    question.quizId = this.quiz.id;
+    if (!question.quizIds) {
+      question.quizIds = [];
+    }
+    if (!question.quizIds.includes(this.quiz.id)) {
+      question.quizIds.push(this.quiz.id);
+    }
 
     if (this.selectedQuestion) {
       this.quizService
