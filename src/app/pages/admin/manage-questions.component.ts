@@ -286,6 +286,11 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
                   </td>
                   <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ question.points }}</td>
                   <td class="px-6 py-4 text-sm">
+                    <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded font-medium">
+                      {{ (question.quizIds || []).length }} quiz(zes)
+                    </span>
+                  </td>
+                  <td class="px-6 py-4 text-sm">
                     <div class="flex items-center gap-2">
                       <button
                         (click)="editQuestion(question)"
