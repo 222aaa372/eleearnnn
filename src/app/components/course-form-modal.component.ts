@@ -253,6 +253,7 @@ export class CourseFormModalComponent implements OnInit {
       requirements: [],
       isPublished: false,
     };
+    this.categoryId = "";
     this.tagsInput = "";
     this.requirementsInput = "";
     this.errors = {};
