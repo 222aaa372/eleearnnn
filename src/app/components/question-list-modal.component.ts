@@ -49,7 +49,7 @@ import { QuestionFormModalComponent } from "./question-form-modal.component";
 
           <!-- Questions List -->
           <div class="px-6 py-4">
-            <div *ngIf="quiz?.questions && quiz.questions.length > 0; else noQuestions" class="space-y-3">
+            <div *ngIf="quiz?.questions && quiz?.questions.length > 0; else noQuestions" class="space-y-3">
               <div
                 *ngFor="let question of quiz!.questions; let i = index"
                 class="bg-gray-50 rounded-lg p-4 border border-gray-200 hover:border-gray-300 transition-colors"
