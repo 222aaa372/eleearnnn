@@ -470,6 +470,16 @@ export class AdminQuizzesComponent implements OnInit {
     this.selectedQuizForEdit = null;
   }
 
+  viewResults(quiz: Quiz): void {
+    this.selectedQuizForResults = quiz;
+    this.showResultsModal = true;
+  }
+
+  closeResultsModal(): void {
+    this.showResultsModal = false;
+    this.selectedQuizForResults = null;
+  }
+
   handleFormSubmit(formData: Partial<Quiz>): void {
     if (this.selectedQuizForEdit) {
       this.quizService
