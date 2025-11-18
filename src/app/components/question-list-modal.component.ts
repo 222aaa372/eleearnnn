@@ -78,6 +78,9 @@ import { QuestionFormModalComponent } from "./question-form-modal.component";
                       <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded font-medium">
                         {{ getTypeLabel(question.type) }}
                       </span>
+                      <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded font-medium">
+                        📚 {{ (question.quizIds || []).length }} quiz(zes)
+                      </span>
                     </div>
                   </div>
                 </div>
