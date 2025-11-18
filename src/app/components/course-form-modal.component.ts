@@ -271,13 +271,13 @@ export class CourseFormModalComponent implements OnInit {
     this.errors = {};
 
     if (!this.formData.title?.trim()) {
-      this.errors.title = "Title is required";
+      this.errors['title'] = "Title is required";
     }
     if (!this.formData.description?.trim()) {
-      this.errors.description = "Description is required";
+      this.errors['description'] = "Description is required";
     }
-    if (!this.formData.categoryId) {
-      this.errors.category = "Category is required";
+    if (!this.categoryId) {
+      this.errors['category'] = "Category is required";
     }
 
     if (Object.keys(this.errors).length > 0) {
@@ -295,7 +295,7 @@ export class CourseFormModalComponent implements OnInit {
       .filter((r) => r.length > 0);
 
     const selectedCategory = this.categories.find(
-      (c) => c.id === this.formData.categoryId,
+      (c) => c.id === this.categoryId,
     );
 
     const submitData: Partial<Course> = {
