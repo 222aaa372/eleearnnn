@@ -310,6 +310,16 @@ import { QuestionListModalComponent } from "../../components/question-list-modal
       (close)="closeResultsModal()"
     ></app-quiz-results-modal>
 
+    <!-- Question List Modal -->
+    <app-question-list-modal
+      [isOpen]="showQuestionsModal"
+      [quiz]="selectedQuizForQuestions"
+      (close)="closeQuestionsModal()"
+      (questionAdded)="loadQuizzes()"
+      (questionUpdated)="loadQuizzes()"
+      (questionDeleted)="loadQuizzes()"
+    ></app-question-list-modal>
+
     <!-- Success Toast -->
     <div
       *ngIf="showSuccessToast"
