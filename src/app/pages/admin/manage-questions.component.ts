@@ -38,7 +38,7 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
             <div class="bg-blue-50 rounded-lg p-4">
               <p class="text-gray-600 text-sm font-medium">Total Questions</p>
               <p class="text-2xl font-bold text-gray-900 mt-2">
-                {{ quiz?.questions.length || 0 }}
+                {{ quiz?.questions?.length || 0 }}
               </p>
             </div>
             <div class="bg-yellow-50 rounded-lg p-4">
