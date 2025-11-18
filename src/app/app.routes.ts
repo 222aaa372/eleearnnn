@@ -7,6 +7,8 @@ import { StudentDashboardComponent } from "./pages/student/dashboard.component";
 import { AdminDashboardComponent } from "./pages/admin/dashboard.component";
 import { AdminUsersComponent } from "./pages/admin/users.component";
 import { AdminCoursesComponent } from "./pages/admin/courses.component";
+import { AdminQuizzesComponent } from "./pages/admin/quizzes.component";
+import { AdminCertificatesComponent } from "./pages/admin/certificates.component";
 import { CoursesComponent } from "./pages/courses/courses.component";
 import { PlaceholderComponent } from "./pages/placeholder.component";
 import { AuthGuard } from "./guards/auth.guard";
