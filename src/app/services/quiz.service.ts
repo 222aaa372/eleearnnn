@@ -281,7 +281,49 @@ export class QuizService {
     if (quiz) {
       const initialLength = quiz.questions.length;
       quiz.questions = quiz.questions.filter((q) => q.id !== questionId);
+      // Reindex the order of remaining questions
+      quiz.questions.forEach((q, index) => {
+        q.order = index + 1;
+      });
       return of(quiz.questions.length < initialLength);
+    }
+    return of(false);
+  }
+
+  reorderQuestions(quizId: string, orderedQuestionIds: string[]): Observable<boolean> {
+    const quiz = this.quizzes.find((q) => q.id === quizId);
+    if (quiz) {
+      const newOrder: Question[] = [];
+      orderedQuestionIds.forEach((id, index) => {
+        const question = quiz.questions.find((q) => q.id === id);
+        if (question) {
+          question.order = index + 1;
+          newOrder.push(question);
+        }
+      });
+      quiz.questions = newOrder;
+      return of(true);
+    }
+    return of(false);
+  }
+
+  moveQuestion(quizId: string, questionId: string, direction: "up" | "down"): Observable<boolean> {
+    const quiz = this.quizzes.find((q) => q.id === quizId);
+    if (quiz) {
+      const index = quiz.questions.findIndex((q) => q.id === questionId);
+      if (
+        (direction === "up" && index > 0) ||
+        (direction === "down" && index < quiz.questions.length - 1)
+      ) {
+        const newIndex = direction === "up" ? index - 1 : index + 1;
+        const temp = quiz.questions[index];
+        quiz.questions[index] = quiz.questions[newIndex];
+        quiz.questions[newIndex] = temp;
+        quiz.questions.forEach((q, i) => {
+          q.order = i + 1;
+        });
+        return of(true);
+      }
     }
     return of(false);
   }
