@@ -92,11 +92,11 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
         <!-- List View -->
         <div *ngIf="viewMode === 'list'" class="space-y-4">
           <div
-            *ngIf="quiz?.questions && quiz?.questions.length > 0; else noQuestionsMessage"
+            *ngIf="(quiz?.questions || []).length > 0; else noQuestionsMessage"
             class="space-y-4"
           >
             <div
-              *ngFor="let question of quiz!.questions; let i = index"
+              *ngFor="let question of quiz?.questions || []; let i = index"
               class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow"
             >
               <!-- Question Header -->
