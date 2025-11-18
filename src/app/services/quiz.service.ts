@@ -310,4 +310,43 @@ export class QuizService {
       averagePassingScore,
     });
   }
+
+  getQuizResults(quizId: string): Observable<QuizResult[]> {
+    const results = this.quizResults.filter(
+      (result) => result.quizId === quizId && result.isPassed,
+    );
+    return of(results.sort((a, b) =>
+      new Date(b.attemptDate).getTime() - new Date(a.attemptDate).getTime()
+    ));
+  }
+
+  getQuizResultStats(quizId: string): Observable<{
+    totalAttempts: number;
+    passedAttempts: number;
+    failedAttempts: number;
+    averageScore: number;
+    highestScore: number;
+    lowestScore: number;
+  }> {
+    const quizResults = this.quizResults.filter((r) => r.quizId === quizId);
+    const passedAttempts = quizResults.filter((r) => r.isPassed).length;
+    const failedAttempts = quizResults.filter((r) => !r.isPassed).length;
+    const averageScore =
+      quizResults.length > 0
+        ? quizResults.reduce((sum, r) => sum + r.score, 0) / quizResults.length
+        : 0;
+    const highestScore =
+      quizResults.length > 0 ? Math.max(...quizResults.map((r) => r.score)) : 0;
+    const lowestScore =
+      quizResults.length > 0 ? Math.min(...quizResults.map((r) => r.score)) : 0;
+
+    return of({
+      totalAttempts: quizResults.length,
+      passedAttempts,
+      failedAttempts,
+      averageScore,
+      highestScore,
+      lowestScore,
+    });
+  }
 }
