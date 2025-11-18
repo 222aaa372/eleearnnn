@@ -391,6 +391,10 @@ export class AdminQuizzesComponent implements OnInit {
   showResultsModal = false;
   selectedQuizForResults: Quiz | null = null;
 
+  // Questions Modal
+  showQuestionsModal = false;
+  selectedQuizForQuestions: Quiz | null = null;
+
   // Toasts
   showSuccessToast = false;
   showErrorToast = false;
