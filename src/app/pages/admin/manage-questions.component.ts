@@ -92,7 +92,7 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
         <!-- List View -->
         <div *ngIf="viewMode === 'list'" class="space-y-4">
           <div
-            *ngIf="quiz?.questions && quiz.questions.length > 0; else noQuestionsMessage"
+            *ngIf="quiz?.questions && quiz?.questions.length > 0; else noQuestionsMessage"
             class="space-y-4"
           >
             <div
