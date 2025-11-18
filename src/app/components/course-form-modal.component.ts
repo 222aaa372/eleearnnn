@@ -78,7 +78,7 @@ import { CoursesService } from "../services/courses.service";
                 Category <span class="text-red-500">*</span>
               </label>
               <select
-                [(ngModel)]="formData.categoryId"
+                [(ngModel)]="categoryId"
                 name="category"
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
                 required
@@ -88,8 +88,8 @@ import { CoursesService } from "../services/courses.service";
                   {{ cat.name }}
                 </option>
               </select>
-              <span *ngIf="errors.category" class="text-red-500 text-sm mt-1 block">
-                {{ errors.category }}
+              <span *ngIf="errors['category']" class="text-red-500 text-sm mt-1 block">
+                {{ errors['category'] }}
               </span>
             </div>
 
