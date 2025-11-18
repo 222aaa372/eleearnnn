@@ -284,6 +284,9 @@ export class QuestionFormModalComponent implements OnChanges {
     points: 1,
   };
   errors: Record<string, string> = {};
+  relatedQuizzes: Quiz[] = [];
+
+  constructor(private quizService: QuizService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['isOpen']?.currentValue === true) {
