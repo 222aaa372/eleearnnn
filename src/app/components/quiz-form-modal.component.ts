@@ -164,13 +164,70 @@ import { QuizService } from "../services/quiz.service";
             </div>
           </div>
 
+          <!-- Questions Selection -->
+          <div class="border-t border-gray-200 pt-6">
+            <button
+              type="button"
+              (click)="showQuestionsTab = !showQuestionsTab"
+              class="w-full px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-900 font-semibold rounded-lg transition-colors"
+            >
+              {{ showQuestionsTab ? "▼" : "▶" }} ❓ Select Questions
+              <span class="ml-2 text-sm font-normal">({{ selectedQuestionIds.size }} selected)</span>
+            </button>
+
+            <div *ngIf="showQuestionsTab" class="mt-4 space-y-3 max-h-64 overflow-y-auto border border-gray-200 rounded-lg p-4 bg-gray-50">
+              <p *ngIf="allAvailableQuestions.length === 0" class="text-gray-600 text-sm">
+                No existing questions found. Create questions in the manage page first.
+              </p>
+
+              <div
+                *ngFor="let question of allAvailableQuestions"
+                class="flex items-start gap-3 bg-white p-3 rounded border border-gray-200"
+              >
+                <input
+                  type="checkbox"
+                  [checked]="isQuestionSelected(question.id)"
+                  (change)="toggleQuestion(question.id)"
+                  class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500 mt-1"
+                />
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-gray-900">{{ question.question }}</p>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded">
+                      {{ question.type === 'single_choice' ? 'Single Choice' : question.type === 'multiple_choice' ? 'Multiple' : question.type === 'true_false' ? 'T/F' : 'Short Answer' }}
+                    </span>
+                    <span
+                      [ngClass]="{
+                        'bg-green-100 text-green-700': question.difficulty === 'easy',
+                        'bg-yellow-100 text-yellow-700': question.difficulty === 'medium',
+                        'bg-red-100 text-red-700': question.difficulty === 'hard',
+                      }"
+                      class="text-xs px-2 py-0.5 rounded"
+                    >
+                      {{ question.difficulty | titlecase }}
+                    </span>
+                    <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded">
+                      {{ question.points }} pts
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="showQuestionsTab" class="mt-3 p-3 bg-blue-50 rounded-lg">
+              <p class="text-sm text-blue-900">
+                ℹ️ Select existing questions to add them to this quiz, or manage questions after creating the quiz.
+              </p>
+            </div>
+          </div>
+
           <!-- Actions -->
           <div class="flex gap-3 pt-6 border-t border-gray-200">
             <button
               type="submit"
               class="flex-1 px-4 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
             >
-              {{ editingQuiz ? "Update Quiz" : "Add Quiz" }}
+              {{ editingQuiz ? "Update Quiz" : "Create Quiz" }}
             </button>
             <button
               type="button"
