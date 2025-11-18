@@ -253,16 +253,66 @@ export class QuizService {
     return of(this.quizzes.length < initialLength);
   }
 
+  getAllQuestions(): Observable<Question[]> {
+    const allQuestions: Question[] = [];
+    this.quizzes.forEach((quiz) => {
+      quiz.questions.forEach((question) => {
+        if (!allQuestions.find((q) => q.id === question.id)) {
+          allQuestions.push(question);
+        }
+      });
+    });
+    return of(allQuestions);
+  }
+
   addQuestion(quizId: string, question: Omit<Question, "id">): Observable<Question> {
     const newQuestion: Question = {
       ...question,
       id: Date.now().toString(),
+      quizIds: [quizId],
     };
     const quiz = this.quizzes.find((q) => q.id === quizId);
     if (quiz) {
       quiz.questions.push(newQuestion);
     }
     return of(newQuestion);
+  }
+
+  addExistingQuestion(quizId: string, questionId: string): Observable<boolean> {
+    const quiz = this.quizzes.find((q) => q.id === quizId);
+    let question: Question | undefined;
+
+    this.quizzes.forEach((q) => {
+      if (!question) {
+        question = q.questions.find((qu) => qu.id === questionId);
+      }
+    });
+
+    if (quiz && question && !quiz.questions.find((q) => q.id === questionId)) {
+      const questionCopy = { ...question };
+      if (!questionCopy.quizIds) {
+        questionCopy.quizIds = [];
+      }
+      if (!questionCopy.quizIds.includes(quizId)) {
+        questionCopy.quizIds.push(quizId);
+      }
+      quiz.questions.push(questionCopy);
+      return of(true);
+    }
+    return of(false);
+  }
+
+  removeQuestionFromQuiz(quizId: string, questionId: string): Observable<boolean> {
+    const quiz = this.quizzes.find((q) => q.id === quizId);
+    if (quiz) {
+      const initialLength = quiz.questions.length;
+      quiz.questions = quiz.questions.filter((q) => q.id !== questionId);
+      quiz.questions.forEach((q, index) => {
+        q.order = index + 1;
+      });
+      return of(quiz.questions.length < initialLength);
+    }
+    return of(false);
   }
 
   updateQuestion(
@@ -285,17 +335,7 @@ export class QuizService {
   }
 
   deleteQuestion(quizId: string, questionId: string): Observable<boolean> {
-    const quiz = this.quizzes.find((q) => q.id === quizId);
-    if (quiz) {
-      const initialLength = quiz.questions.length;
-      quiz.questions = quiz.questions.filter((q) => q.id !== questionId);
-      // Reindex the order of remaining questions
-      quiz.questions.forEach((q, index) => {
-        q.order = index + 1;
-      });
-      return of(quiz.questions.length < initialLength);
-    }
-    return of(false);
+    return this.removeQuestionFromQuiz(quizId, questionId);
   }
 
   reorderQuestions(quizId: string, orderedQuestionIds: string[]): Observable<boolean> {
