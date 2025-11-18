@@ -10,7 +10,13 @@ import { QuizResultsModalComponent } from "../../components/quiz-results-modal.c
 @Component({
   selector: "app-admin-quizzes",
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, QuizFormModalComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    FormsModule,
+    QuizFormModalComponent,
+    QuizResultsModalComponent,
+  ],
   template: `
     <div class="min-h-screen bg-gray-50">
       <!-- Header -->
