@@ -43,7 +43,7 @@ export const routes: Routes = [
         children: [
           { path: "dashboard", component: AdminDashboardComponent },
           { path: "users", component: AdminUsersComponent },
-          { path: "courses", component: PlaceholderComponent },
+          { path: "courses", component: AdminCoursesComponent },
           { path: "courses/:id", component: PlaceholderComponent },
           { path: "modules", component: PlaceholderComponent },
           { path: "quizzes", component: PlaceholderComponent },
