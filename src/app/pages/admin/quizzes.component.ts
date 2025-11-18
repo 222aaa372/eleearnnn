@@ -17,6 +17,7 @@ import { QuestionListModalComponent } from "../../components/question-list-modal
     FormsModule,
     QuizFormModalComponent,
     QuizResultsModalComponent,
+    QuestionListModalComponent,
   ],
   template: `
     <div class="min-h-screen bg-gray-50">
