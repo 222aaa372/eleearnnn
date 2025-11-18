@@ -106,7 +106,7 @@ export class QuizService {
       questions: [
         {
           id: "q1",
-          quizId: "1",
+          quizIds: ["1"],
           type: "single_choice",
           question: "What is Angular?",
           options: [
@@ -123,7 +123,7 @@ export class QuizService {
         },
         {
           id: "q2",
-          quizId: "1",
+          quizIds: ["1"],
           type: "multiple_choice",
           question: "Which are valid Angular decorators? (Select all that apply)",
           options: [
@@ -140,7 +140,7 @@ export class QuizService {
         },
         {
           id: "q3",
-          quizId: "1",
+          quizIds: ["1"],
           type: "true_false",
           question: "Angular uses TypeScript by default.",
           correctAnswer: "true",
