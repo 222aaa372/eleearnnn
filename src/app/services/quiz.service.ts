@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { Observable, of } from "rxjs";
-import { Quiz, Question, Option, Course } from "../models";
+import { Quiz, Question, Option, Course, QuizResult } from "../models";
 
 @Injectable({
   providedIn: "root",
