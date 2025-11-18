@@ -200,7 +200,7 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
 
                 <button
                   (click)="moveQuestion(question.id, 'down')"
-                  [disabled]="i === (quiz!.questions.length - 1)"
+                  [disabled]="i === ((quiz?.questions || []).length - 1)"
                   class="px-3 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded font-medium transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                   title="Move down"
                 >
