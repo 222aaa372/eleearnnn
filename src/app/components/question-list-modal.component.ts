@@ -24,7 +24,7 @@ import { QuestionFormModalComponent } from "./question-form-modal.component";
             <h2 class="text-xl font-bold text-gray-900">
               Manage Questions: {{ quiz?.title }}
             </h2>
-            <p class="text-sm text-gray-500 mt-1">{{ quiz?.questions.length || 0 }} questions</p>
+            <p class="text-sm text-gray-500 mt-1">{{ quiz?.questions?.length || 0 }} questions</p>
           </div>
           <button
             (click)="onClose()"
