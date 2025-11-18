@@ -185,13 +185,14 @@ import { QuizService } from "../services/quiz.service";
     </div>
   `,
 })
-export class QuizFormModalComponent implements OnInit {
+export class QuizFormModalComponent implements OnInit, OnChanges {
   @Input() isOpen = false;
   @Input() editingQuiz: Quiz | null = null;
   @Output() close = new EventEmitter<void>();
   @Output() submit = new EventEmitter<Partial<Quiz>>();
 
   courses: any[] = [];
+  allAvailableQuestions: Question[] = [];
   formData: Partial<Quiz> = {
     title: "",
     description: "",
@@ -203,27 +204,43 @@ export class QuizFormModalComponent implements OnInit {
     questions: [],
   };
   errors: Record<string, string> = {};
+  showQuestionsTab = false;
+  selectedQuestionIds: Set<string> = new Set();
 
-  constructor(private coursesService: CoursesService) {}
+  constructor(
+    private coursesService: CoursesService,
+    private quizService: QuizService,
+  ) {}
 
   ngOnInit(): void {
     this.loadCourses();
+    this.loadAllQuestions();
   }
 
-  ngOnChanges(): void {
-    if (this.isOpen) {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['isOpen']?.currentValue === true) {
       if (this.editingQuiz) {
         this.formData = { ...this.editingQuiz };
+        this.selectedQuestionIds = new Set(
+          this.editingQuiz.questions.map((q) => q.id),
+        );
       } else {
         this.resetForm();
       }
       this.errors = {};
+      this.showQuestionsTab = false;
     }
   }
 
   loadCourses(): void {
     this.coursesService.getCourses().subscribe((courses) => {
       this.courses = courses;
+    });
+  }
+
+  loadAllQuestions(): void {
+    this.quizService.getAllQuestions().subscribe((questions) => {
+      this.allAvailableQuestions = questions;
     });
   }
 
@@ -238,7 +255,29 @@ export class QuizFormModalComponent implements OnInit {
       isPublished: false,
       questions: [],
     };
+    this.selectedQuestionIds = new Set();
     this.errors = {};
+  }
+
+  toggleQuestion(questionId: string): void {
+    if (this.selectedQuestionIds.has(questionId)) {
+      this.selectedQuestionIds.delete(questionId);
+      this.formData.questions = (this.formData.questions || []).filter(
+        (q) => q.id !== questionId,
+      );
+    } else {
+      const question = this.allAvailableQuestions.find(
+        (q) => q.id === questionId,
+      );
+      if (question) {
+        this.selectedQuestionIds.add(questionId);
+        this.formData.questions = [...(this.formData.questions || []), question];
+      }
+    }
+  }
+
+  isQuestionSelected(questionId: string): boolean {
+    return this.selectedQuestionIds.has(questionId);
   }
 
   onBackdropClick(): void {
