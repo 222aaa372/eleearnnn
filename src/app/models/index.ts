@@ -107,7 +107,7 @@ export type QuestionDifficulty = "easy" | "medium" | "hard";
 
 export interface Question {
   id: string;
-  quizId: string;
+  quizIds?: string[]; // array of quiz IDs using this question (many-to-many)
   type: QuestionType;
   question: string;
   options?: Option[];
