@@ -166,7 +166,7 @@ export class QuizService {
       questions: [
         {
           id: "q4",
-          quizId: "2",
+          quizIds: ["2"],
           type: "single_choice",
           question: "What is Python?",
           options: [
@@ -176,6 +176,8 @@ export class QuizService {
             { id: "o12", text: "A database system", isCorrect: false },
           ],
           explanation: "Python is a popular programming language.",
+          difficulty: "easy",
+          points: 1,
           order: 1,
         },
       ],
