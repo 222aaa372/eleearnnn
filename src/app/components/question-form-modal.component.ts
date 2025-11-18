@@ -243,6 +243,25 @@ import { QuizService } from "../services/quiz.service";
             </div>
           </div>
 
+          <!-- Related Quizzes -->
+          <div *ngIf="editingQuestion && relatedQuizzes.length > 0" class="bg-blue-50 rounded-lg p-4">
+            <label class="block text-sm font-medium text-gray-700 mb-3">
+              📚 Used in Quizzes
+            </label>
+            <div class="space-y-2">
+              <div
+                *ngFor="let quiz of relatedQuizzes"
+                class="flex items-center gap-2 bg-white rounded px-3 py-2"
+              >
+                <span class="text-blue-600">✓</span>
+                <span class="text-sm font-medium text-gray-900">{{ quiz.title }}</span>
+              </div>
+            </div>
+            <p class="text-xs text-gray-600 mt-2">
+              This question is used in {{ relatedQuizzes.length }} quiz(zes)
+            </p>
+          </div>
+
           <!-- Actions -->
           <div class="flex gap-3 pt-6 border-t border-gray-200">
             <button
