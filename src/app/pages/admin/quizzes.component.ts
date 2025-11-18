@@ -294,6 +294,13 @@ import { QuizResultsModalComponent } from "../../components/quiz-results-modal.c
       (submit)="handleFormSubmit($event)"
     ></app-quiz-form-modal>
 
+    <!-- Quiz Results Modal -->
+    <app-quiz-results-modal
+      [isOpen]="showResultsModal"
+      [quiz]="selectedQuizForResults"
+      (close)="closeResultsModal()"
+    ></app-quiz-results-modal>
+
     <!-- Success Toast -->
     <div
       *ngIf="showSuccessToast"
