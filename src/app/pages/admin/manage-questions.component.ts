@@ -251,6 +251,7 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
                   <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Type</th>
                   <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Difficulty</th>
                   <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Points</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Used in</th>
                   <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Actions</th>
                 </tr>
               </thead>
