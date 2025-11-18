@@ -47,8 +47,8 @@ import { CoursesService } from "../services/courses.service";
               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
               required
             />
-            <span *ngIf="errors.title" class="text-red-500 text-sm mt-1 block">
-              {{ errors.title }}
+            <span *ngIf="errors['title']" class="text-red-500 text-sm mt-1 block">
+              {{ errors['title'] }}
             </span>
           </div>
 
@@ -65,8 +65,8 @@ import { CoursesService } from "../services/courses.service";
               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition resize-none"
               required
             ></textarea>
-            <span *ngIf="errors.description" class="text-red-500 text-sm mt-1 block">
-              {{ errors.description }}
+            <span *ngIf="errors['description']" class="text-red-500 text-sm mt-1 block">
+              {{ errors['description'] }}
             </span>
           </div>
 
