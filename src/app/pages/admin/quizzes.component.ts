@@ -224,7 +224,14 @@ import { QuestionListModalComponent } from "../../components/question-list-modal
 
                   <!-- Actions -->
                   <td class="px-6 py-4 text-sm">
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <button
+                        (click)="manageQuestions(quiz)"
+                        class="px-3 py-1.5 text-green-600 bg-green-50 hover:bg-green-100 rounded font-medium transition-colors text-xs whitespace-nowrap"
+                        title="Manage questions"
+                      >
+                        ❓ Questions
+                      </button>
                       <button
                         (click)="viewResults(quiz)"
                         class="px-3 py-1.5 text-purple-600 bg-purple-50 hover:bg-purple-100 rounded font-medium transition-colors text-xs"
