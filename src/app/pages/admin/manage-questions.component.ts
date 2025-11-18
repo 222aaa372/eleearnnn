@@ -316,7 +316,7 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
             </table>
           </div>
 
-          <div *ngIf="!quiz?.questions || quiz?.questions.length === 0" class="px-6 py-12 text-center">
+          <div *ngIf="(quiz?.questions || []).length === 0" class="px-6 py-12 text-center">
             <p class="text-gray-600">No questions found. Add one to get started!</p>
           </div>
         </div>
