@@ -103,6 +103,8 @@ export type QuestionType =
   | "true_false"
   | "short_answer";
 
+export type QuestionDifficulty = "easy" | "medium" | "hard";
+
 export interface Question {
   id: string;
   quizId: string;
@@ -111,6 +113,9 @@ export interface Question {
   options?: Option[];
   correctAnswer?: string | string[]; // for short answer or true/false
   explanation?: string;
+  hint?: string;
+  difficulty?: QuestionDifficulty;
+  points?: number; // weight/points for the question
   order: number;
 }
 
