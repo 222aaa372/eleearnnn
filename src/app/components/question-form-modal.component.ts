@@ -1,7 +1,8 @@
 import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { Question, QuestionType, QuestionDifficulty, Option } from "../models";
+import { Question, QuestionType, QuestionDifficulty, Option, Quiz } from "../models";
+import { QuizService } from "../services/quiz.service";
 
 @Component({
   selector: "app-question-form-modal",
