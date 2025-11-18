@@ -1,8 +1,9 @@
-import { Component, Input, Output, EventEmitter, OnInit } from "@angular/core";
+import { Component, Input, Output, EventEmitter, OnInit, SimpleChanges, OnChanges } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { Quiz } from "../models";
+import { Quiz, Question } from "../models";
 import { CoursesService } from "../services/courses.service";
+import { QuizService } from "../services/quiz.service";
 
 @Component({
   selector: "app-quiz-form-modal",
