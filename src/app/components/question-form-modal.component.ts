@@ -295,11 +295,26 @@ export class QuestionFormModalComponent implements OnChanges {
         if (!this.formData.options) {
           this.formData.options = [];
         }
+        this.loadRelatedQuizzes();
       } else {
         this.resetForm();
+        this.relatedQuizzes = [];
       }
       this.errors = {};
     }
+  }
+
+  loadRelatedQuizzes(): void {
+    if (!this.editingQuestion || !this.editingQuestion.quizIds) {
+      this.relatedQuizzes = [];
+      return;
+    }
+
+    this.quizService.getQuizzes().subscribe((quizzes) => {
+      this.relatedQuizzes = quizzes.filter((quiz) =>
+        this.editingQuestion?.quizIds?.includes(quiz.id),
+      );
+    });
   }
 
   resetForm(): void {
