@@ -6,6 +6,7 @@ import { QuizService } from "../../services/quiz.service";
 import { Quiz } from "../../models";
 import { QuizFormModalComponent } from "../../components/quiz-form-modal.component";
 import { QuizResultsModalComponent } from "../../components/quiz-results-modal.component";
+import { QuestionListModalComponent } from "../../components/question-list-modal.component";
 
 @Component({
   selector: "app-admin-quizzes",
