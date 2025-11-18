@@ -116,6 +116,9 @@ export class QuizService {
             { id: "o4", text: "A database", isCorrect: false },
           ],
           explanation: "Angular is a JavaScript framework for building web applications.",
+          hint: "Think about what Angular is used for in web development",
+          difficulty: "easy",
+          points: 1,
           order: 1,
         },
         {
@@ -130,6 +133,9 @@ export class QuizService {
             { id: "o8", text: "@Directive", isCorrect: true },
           ],
           explanation: "@Component, @Injectable, and @Directive are valid Angular decorators.",
+          hint: "Check Angular's official documentation for decorator names",
+          difficulty: "medium",
+          points: 3,
           order: 2,
         },
         {
@@ -139,6 +145,8 @@ export class QuizService {
           question: "Angular uses TypeScript by default.",
           correctAnswer: "true",
           explanation: "Yes, Angular is built with TypeScript and uses it as its primary language.",
+          difficulty: "easy",
+          points: 1,
           order: 3,
         },
       ],
