@@ -206,7 +206,11 @@ export class QuizService {
   }
 
   getQuizById(id: string): Observable<Quiz | undefined> {
-    return of(this.quizzes.find((quiz) => quiz.id === id));
+    const quiz = this.quizzes.find((quiz) => quiz.id === id);
+    if (quiz) {
+      quiz.questions = quiz.questions.filter((q) => q.question?.trim());
+    }
+    return of(quiz);
   }
 
   getQuizzesByCourse(courseId: string): Observable<Quiz[]> {
