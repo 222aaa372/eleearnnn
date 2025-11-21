@@ -5,7 +5,7 @@ import { AuthService } from "../../services/auth.service";
 import { EnrollmentService } from "../../services/enrollment.service";
 import { CertificateService } from "../../services/certificate.service";
 import { CoursesService } from "../../services/courses.service";
-import { Certificate, Course, Enrollment } from "../../models";
+import { Certificate, Course } from "../../models";
 
 interface Badge {
   id: string;
@@ -219,14 +219,16 @@ export class AchievementsComponent implements OnInit {
   completedCourses = 0;
   averageProgress = 0;
   allCourses: Course[] = [];
-  currentUser = this.authService.getCurrentUser();
+  currentUser: any;
 
   constructor(
     private authService: AuthService,
     private enrollmentService: EnrollmentService,
     private certificateService: CertificateService,
     private coursesService: CoursesService,
-  ) {}
+  ) {
+    this.currentUser = this.authService.getCurrentUser();
+  }
 
   ngOnInit(): void {
     if (this.currentUser) {
