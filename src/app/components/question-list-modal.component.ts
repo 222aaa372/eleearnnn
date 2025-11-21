@@ -49,9 +49,9 @@ import { QuestionFormModalComponent } from "./question-form-modal.component";
 
           <!-- Questions List -->
           <div class="px-6 py-4">
-            <div *ngIf="(quiz?.questions || []).length > 0; else noQuestions" class="space-y-3">
+            <div *ngIf="getDisplayQuestions().length > 0; else noQuestions" class="space-y-3">
               <div
-                *ngFor="let question of quiz?.questions || []; let i = index"
+                *ngFor="let question of getDisplayQuestions(); let i = index"
                 class="bg-gray-50 rounded-lg p-4 border border-gray-200 hover:border-gray-300 transition-colors"
               >
                 <!-- Question Header -->
@@ -116,7 +116,7 @@ import { QuestionFormModalComponent } from "./question-form-modal.component";
 
                   <button
                     (click)="moveQuestion(question.id, 'down')"
-                    [disabled]="i === ((quiz?.questions || []).length - 1)"
+                    [disabled]="i === (getDisplayQuestions().length - 1)"
                     class="px-2 py-1 text-xs bg-gray-200 text-gray-700 hover:bg-gray-300 rounded font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     title="Move down"
                   >
@@ -203,6 +203,10 @@ export class QuestionListModalComponent implements OnChanges {
       short_answer: "Short Answer",
     };
     return labels[type] || type;
+  }
+
+  getDisplayQuestions(): Question[] {
+    return (this.quiz?.questions || []).filter((q) => q.question?.trim());
   }
 
   openAddQuestionForm(): void {
