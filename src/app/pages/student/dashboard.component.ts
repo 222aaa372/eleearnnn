@@ -171,4 +171,8 @@ export class StudentDashboardComponent implements OnInit {
   getCourseForEnrollment(enrollment: Enrollment): Course | undefined {
     return this.allCourses.find((course) => course.id === enrollment.courseId);
   }
+
+  getCompletedLessonsCount(enrollment: Enrollment): number {
+    return enrollment.lessonProgress.filter((lesson) => lesson.isCompleted).length;
+  }
 }
