@@ -115,6 +115,45 @@ import { Enrollment, Course } from "../../models";
             </div>
           </div>
         </div>
+
+        <!-- Quick Links -->
+        <div class="mt-12">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">Quick Links</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a
+              routerLink="/courses"
+              class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow border border-gray-200"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-900">Browse Courses</h3>
+                <span class="text-3xl">📚</span>
+              </div>
+              <p class="text-gray-600">Explore new courses and expand your skills</p>
+            </a>
+
+            <a
+              routerLink="/student/achievements"
+              class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow border border-gray-200"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-900">My Achievements</h3>
+                <span class="text-3xl">🏆</span>
+              </div>
+              <p class="text-gray-600">View your certificates, badges, and progress</p>
+            </a>
+
+            <a
+              routerLink="/student/profile"
+              class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow border border-gray-200"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-900">My Profile</h3>
+                <span class="text-3xl">👤</span>
+              </div>
+              <p class="text-gray-600">Update your profile and learning preferences</p>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   `,
