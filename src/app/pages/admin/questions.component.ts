@@ -1,9 +1,9 @@
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
-import { Question, QuestionDifficulty, QuestionType } from "../models";
-import { QuizService } from "../services/quiz.service";
-import { QuestionFormModalComponent } from "../components/question-form-modal.component";
+import { Question, QuestionDifficulty, QuestionType } from "../../models";
+import { QuizService } from "../../services/quiz.service";
+import { QuestionFormModalComponent } from "../../components/question-form-modal.component";
 
 @Component({
   selector: "app-admin-questions",
