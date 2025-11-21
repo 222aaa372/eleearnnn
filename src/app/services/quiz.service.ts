@@ -445,4 +445,37 @@ export class QuizService {
       lowestScore,
     });
   }
+
+  addGlobalQuestion(question: Omit<Question, "id">): Observable<Question> {
+    const newQuestion: Question = {
+      ...question,
+      id: Date.now().toString(),
+      quizIds: question.quizIds || [],
+    };
+
+    if (question.quizIds && question.quizIds.length > 0) {
+      question.quizIds.forEach((quizId) => {
+        const quiz = this.quizzes.find((q) => q.id === quizId);
+        if (quiz && !quiz.questions.find((q) => q.id === newQuestion.id)) {
+          quiz.questions.push(newQuestion);
+        }
+      });
+    }
+
+    return of(newQuestion);
+  }
+
+  deleteGlobalQuestion(questionId: string): Observable<boolean> {
+    let deleted = false;
+
+    this.quizzes.forEach((quiz) => {
+      const index = quiz.questions.findIndex((q) => q.id === questionId);
+      if (index > -1) {
+        quiz.questions.splice(index, 1);
+        deleted = true;
+      }
+    });
+
+    return of(deleted);
+  }
 }
