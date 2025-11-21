@@ -242,7 +242,15 @@ export class QuestionListModalComponent implements OnChanges {
           this.closeQuestionForm();
         });
     } else {
-      this.quizService.addQuestion(this.quiz.id, question).subscribe(() => {
+      const { id, ...questionWithoutId } = question;
+      this.quizService.addQuestion(this.quiz.id, questionWithoutId).subscribe(() => {
+        const quiz = this.quiz;
+        if (quiz) {
+          this.quiz = null;
+          setTimeout(() => {
+            this.quiz = quiz;
+          }, 0);
+        }
         this.closeQuestionForm();
       });
     }
