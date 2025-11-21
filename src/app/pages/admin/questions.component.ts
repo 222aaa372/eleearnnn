@@ -1,14 +1,15 @@
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
-import { Question, QuestionDifficulty, QuestionType } from "../../models";
+import { FormsModule } from "@angular/forms";
+import { Question, QuestionDifficulty, QuestionType, Quiz } from "../../models";
 import { QuizService } from "../../services/quiz.service";
 import { QuestionFormModalComponent } from "../../components/question-form-modal.component";
 
 @Component({
   selector: "app-admin-questions",
   standalone: true,
-  imports: [CommonModule, RouterModule, QuestionFormModalComponent],
+  imports: [CommonModule, RouterModule, FormsModule, QuestionFormModalComponent],
   template: `
     <div class="min-h-screen bg-gray-50">
       <!-- Header -->
@@ -148,14 +149,56 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
       </div>
     </div>
 
-    <!-- Question Form Modal -->
-    <app-question-form-modal
-      [isOpen]="showQuestionForm"
-      [editingQuestion]="selectedQuestion"
-      [globalMode]="true"
-      (close)="closeQuestionForm()"
-      (submit)="handleQuestionSubmit($event)"
-    ></app-question-form-modal>
+    <!-- Question Form Modal with Quiz Selection -->
+    <div
+      *ngIf="showQuestionForm"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      (click)="closeQuestionForm()"
+    >
+      <div
+        class="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[95vh] overflow-y-auto flex flex-col"
+        (click)="$event.stopPropagation()"
+      >
+        <!-- Form Container -->
+        <div class="flex-1 overflow-y-auto">
+          <!-- Question Form -->
+          <app-question-form-modal
+            [isOpen]="true"
+            [editingQuestion]="selectedQuestion"
+            [globalMode]="true"
+            (close)="closeQuestionForm()"
+            (submit)="onQuestionFormSubmit($event)"
+          ></app-question-form-modal>
+        </div>
+
+        <!-- Quiz Selection Section -->
+        <div *ngIf="!selectedQuestion || !selectedQuestion.quizIds?.length" class="border-t border-gray-200 px-6 py-6 bg-gray-50">
+          <h3 class="text-lg font-semibold text-gray-900 mb-4">
+            {{ selectedQuestion ? "Add to Quizzes" : "Add to Quizzes (Optional)" }}
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-48 overflow-y-auto">
+            <div
+              *ngFor="let quiz of allQuizzes"
+              class="flex items-center gap-3 bg-white p-3 rounded border border-gray-200"
+            >
+              <input
+                type="checkbox"
+                [checked]="isQuizSelected(quiz.id)"
+                (change)="toggleQuiz(quiz.id)"
+                class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                [id]="'quiz_' + quiz.id"
+              />
+              <label [for]="'quiz_' + quiz.id" class="flex-1 text-sm font-medium text-gray-900 cursor-pointer">
+                {{ quiz.title }}
+              </label>
+            </div>
+          </div>
+          <p class="text-xs text-gray-600 mt-3">
+            Select quizzes where this question will be available. You can change this later.
+          </p>
+        </div>
+      </div>
+    </div>
   `,
 })
 export class AdminQuestionsComponent implements OnInit {
