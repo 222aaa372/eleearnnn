@@ -121,6 +121,10 @@ export class CertificateService {
     return of(this.certificates.filter((cert) => cert.userId === userId));
   }
 
+  getCertificatesByUserId(userId: string): Observable<Certificate[]> {
+    return of(this.certificates.filter((cert) => cert.userId === userId));
+  }
+
   getCertificatesByCourse(courseId: string): Observable<Certificate[]> {
     return of(this.certificates.filter((cert) => cert.courseId === courseId));
   }
