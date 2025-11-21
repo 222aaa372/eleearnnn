@@ -437,14 +437,14 @@ export class AdminManageQuestionsComponent implements OnInit {
   }
 
   getTotalPoints(): number {
-    return (this.quiz?.questions || []).reduce((sum, q) => sum + (q.points || 0), 0);
+    return this.getDisplayQuestions().reduce((sum, q) => sum + (q?.points || 0), 0);
   }
 
   getDifficultyCount(difficulty: string): number {
-    return (this.quiz?.questions || []).filter((q) => q.difficulty === difficulty).length;
+    return this.getDisplayQuestions().filter((q) => q?.difficulty === difficulty).length;
   }
 
-  getDisplayQuestions(): (Question | null)[] {
+  getDisplayQuestions(): Question[] {
     return (this.quiz?.questions || []).filter((q) => q.question?.trim());
   }
 
