@@ -6,6 +6,7 @@ import { QuizService } from "../../services/quiz.service";
 import { Quiz } from "../../models";
 import { QuizFormModalComponent } from "../../components/quiz-form-modal.component";
 import { QuizResultsModalComponent } from "../../components/quiz-results-modal.component";
+import { QuestionListModalComponent } from "../../components/question-list-modal.component";
 
 @Component({
   selector: "app-admin-quizzes",
@@ -16,6 +17,7 @@ import { QuizResultsModalComponent } from "../../components/quiz-results-modal.c
     FormsModule,
     QuizFormModalComponent,
     QuizResultsModalComponent,
+    QuestionListModalComponent,
   ],
   template: `
     <div class="min-h-screen bg-gray-50">
@@ -222,7 +224,14 @@ import { QuizResultsModalComponent } from "../../components/quiz-results-modal.c
 
                   <!-- Actions -->
                   <td class="px-6 py-4 text-sm">
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <button
+                        (click)="manageQuestions(quiz)"
+                        class="px-3 py-1.5 text-green-600 bg-green-50 hover:bg-green-100 rounded font-medium transition-colors text-xs whitespace-nowrap"
+                        title="Manage questions"
+                      >
+                        ❓ Questions
+                      </button>
                       <button
                         (click)="viewResults(quiz)"
                         class="px-3 py-1.5 text-purple-600 bg-purple-50 hover:bg-purple-100 rounded font-medium transition-colors text-xs"
@@ -300,6 +309,16 @@ import { QuizResultsModalComponent } from "../../components/quiz-results-modal.c
       [quiz]="selectedQuizForResults"
       (close)="closeResultsModal()"
     ></app-quiz-results-modal>
+
+    <!-- Question List Modal -->
+    <app-question-list-modal
+      [isOpen]="showQuestionsModal"
+      [quiz]="selectedQuizForQuestions"
+      (close)="closeQuestionsModal()"
+      (questionAdded)="loadQuizzes()"
+      (questionUpdated)="loadQuizzes()"
+      (questionDeleted)="loadQuizzes()"
+    ></app-question-list-modal>
 
     <!-- Success Toast -->
     <div
@@ -388,6 +407,10 @@ export class AdminQuizzesComponent implements OnInit {
   // Results Modal
   showResultsModal = false;
   selectedQuizForResults: Quiz | null = null;
+
+  // Questions Modal
+  showQuestionsModal = false;
+  selectedQuizForQuestions: Quiz | null = null;
 
   // Toasts
   showSuccessToast = false;
@@ -478,6 +501,16 @@ export class AdminQuizzesComponent implements OnInit {
   closeResultsModal(): void {
     this.showResultsModal = false;
     this.selectedQuizForResults = null;
+  }
+
+  manageQuestions(quiz: Quiz): void {
+    this.selectedQuizForQuestions = quiz;
+    this.showQuestionsModal = true;
+  }
+
+  closeQuestionsModal(): void {
+    this.showQuestionsModal = false;
+    this.selectedQuizForQuestions = null;
   }
 
   handleFormSubmit(formData: Partial<Quiz>): void {

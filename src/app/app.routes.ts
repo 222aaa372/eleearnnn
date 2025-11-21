@@ -8,6 +8,8 @@ import { AdminDashboardComponent } from "./pages/admin/dashboard.component";
 import { AdminUsersComponent } from "./pages/admin/users.component";
 import { AdminCoursesComponent } from "./pages/admin/courses.component";
 import { AdminQuizzesComponent } from "./pages/admin/quizzes.component";
+import { AdminManageQuestionsComponent } from "./pages/admin/manage-questions.component";
+import { AdminQuestionsComponent } from "./pages/admin/questions.component";
 import { AdminCertificatesComponent } from "./pages/admin/certificates.component";
 import { CoursesComponent } from "./pages/courses/courses.component";
 import { PlaceholderComponent } from "./pages/placeholder.component";
@@ -48,6 +50,11 @@ export const routes: Routes = [
           { path: "courses", component: AdminCoursesComponent },
           { path: "courses/:id", component: PlaceholderComponent },
           { path: "quizzes", component: AdminQuizzesComponent },
+          { path: "questions", component: AdminQuestionsComponent },
+          {
+            path: "quizzes/:quizId/questions",
+            component: AdminManageQuestionsComponent,
+          },
           { path: "quizzes/:id", component: PlaceholderComponent },
           { path: "certificates", component: AdminCertificatesComponent },
           { path: "modules", component: PlaceholderComponent },
