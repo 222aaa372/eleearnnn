@@ -92,11 +92,11 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
         <!-- List View -->
         <div *ngIf="viewMode === 'list'" class="space-y-4">
           <div
-            *ngIf="(quiz?.questions || []).length > 0; else noQuestionsMessage"
+            *ngIf="getDisplayQuestions().length > 0; else noQuestionsMessage"
             class="space-y-4"
           >
             <div
-              *ngFor="let question of quiz?.questions || []; let i = index"
+              *ngFor="let question of getDisplayQuestions(); let i = index"
               class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow"
             >
               <!-- Question Header -->
@@ -257,7 +257,7 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
               </thead>
               <tbody class="divide-y divide-gray-200">
                 <tr
-                  *ngFor="let question of quiz?.questions || []; let i = index"
+                  *ngFor="let question of getDisplayQuestions(); let i = index"
                   class="hover:bg-gray-50 transition-colors"
                 >
                   <td class="px-6 py-4 text-sm font-semibold text-gray-600">{{ i + 1 }}</td>
@@ -313,7 +313,7 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
                       </button>
                       <button
                         (click)="moveQuestion(question.id, 'down')"
-                        [disabled]="i === ((quiz?.questions || []).length - 1)"
+                        [disabled]="i === (getDisplayQuestions().length - 1)"
                         class="text-gray-600 hover:text-gray-700 font-medium text-xs disabled:opacity-50"
                       >
                         ↓
@@ -325,7 +325,7 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
             </table>
           </div>
 
-          <div *ngIf="(quiz?.questions || []).length === 0" class="px-6 py-12 text-center">
+          <div *ngIf="getDisplayQuestions().length === 0" class="px-6 py-12 text-center">
             <p class="text-gray-600">No questions found. Add one to get started!</p>
           </div>
         </div>
@@ -442,6 +442,10 @@ export class AdminManageQuestionsComponent implements OnInit {
 
   getDifficultyCount(difficulty: string): number {
     return (this.quiz?.questions || []).filter((q) => q.difficulty === difficulty).length;
+  }
+
+  getDisplayQuestions(): (Question | null)[] {
+    return (this.quiz?.questions || []).filter((q) => q.question?.trim());
   }
 
   getTypeLabel(type: string): string {
