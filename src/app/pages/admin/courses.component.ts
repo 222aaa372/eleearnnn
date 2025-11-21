@@ -66,6 +66,44 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
 
       <!-- Main Content -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- View Toggle -->
+        <div class="flex justify-end mb-6">
+          <div class="inline-flex bg-white rounded-lg shadow-sm border border-gray-200 p-1">
+            <button
+              (click)="toggleViewMode('table')"
+              [ngClass]="{
+                'bg-blue-600 text-white': viewMode === 'table',
+                'text-gray-600 hover:text-gray-900': viewMode !== 'table',
+              }"
+              class="px-4 py-2 rounded font-medium transition-colors text-sm flex items-center gap-2"
+              title="Table view"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M3 6a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2V6zm0 6a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2zm0 6a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2z"
+                />
+              </svg>
+              Table
+            </button>
+            <button
+              (click)="toggleViewMode('list')"
+              [ngClass]="{
+                'bg-blue-600 text-white': viewMode === 'list',
+                'text-gray-600 hover:text-gray-900': viewMode !== 'list',
+              }"
+              class="px-4 py-2 rounded font-medium transition-colors text-sm flex items-center gap-2"
+              title="List view"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+                />
+              </svg>
+              List
+            </button>
+          </div>
+        </div>
+
         <!-- Filters -->
         <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
