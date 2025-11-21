@@ -192,9 +192,11 @@ export class QuizResultsComponent implements OnInit {
 
   ngOnInit(): void {
     const navigation = this.router.getCurrentNavigation();
-    if (navigation?.extras.state?.result) {
-      this.result = navigation.extras.state.result;
-    } else {
+    if (navigation?.extras?.state) {
+      const state = navigation.extras.state as any;
+      this.result = state["result"] || null;
+    }
+    if (!this.result) {
       this.router.navigate(["/student/dashboard"]);
     }
   }
