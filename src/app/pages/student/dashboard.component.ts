@@ -1,6 +1,10 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
+import { AuthService } from "../../services/auth.service";
+import { CoursesService } from "../../services/courses.service";
+import { EnrollmentService } from "../../services/enrollment.service";
+import { Enrollment, Course } from "../../models";
 
 @Component({
   selector: "app-student-dashboard",
@@ -10,7 +14,7 @@ import { RouterModule } from "@angular/router";
     <div class="min-h-screen bg-gray-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <h1 class="text-3xl md:text-4xl font-bold text-gray-900">
-          Welcome back, Student! 👋
+          Welcome back, {{ currentUserFirstName }}! 👋
         </h1>
         <p class="text-gray-600 mt-2">Continue your learning journey</p>
 
@@ -19,28 +23,28 @@ import { RouterModule } from "@angular/router";
             class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-blue-600"
           >
             <p class="text-gray-600 text-sm font-medium">Enrolled Courses</p>
-            <p class="text-3xl font-bold text-gray-900 mt-2">5</p>
+            <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.totalEnrolled }}</p>
           </div>
 
           <div
             class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-green-600"
           >
             <p class="text-gray-600 text-sm font-medium">Completed</p>
-            <p class="text-3xl font-bold text-gray-900 mt-2">2</p>
+            <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.completed }}</p>
           </div>
 
           <div
             class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-purple-600"
           >
             <p class="text-gray-600 text-sm font-medium">In Progress</p>
-            <p class="text-3xl font-bold text-gray-900 mt-2">3</p>
+            <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.inProgress }}</p>
           </div>
 
           <div
             class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-orange-600"
           >
-            <p class="text-gray-600 text-sm font-medium">Certificates</p>
-            <p class="text-3xl font-bold text-gray-900 mt-2">2</p>
+            <p class="text-gray-600 text-sm font-medium">Overall Progress</p>
+            <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.totalProgress }}%</p>
           </div>
         </div>
 
