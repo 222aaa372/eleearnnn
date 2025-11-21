@@ -6,200 +6,264 @@ import { Quiz, Question, Option, Course, QuizResult } from "../models";
   providedIn: "root",
 })
 export class QuizService {
-  private quizResults: QuizResult[] = [
-    {
-      id: "result1",
-      quizId: "1",
-      userId: "user1",
-      userName: "John Doe",
-      userEmail: "john.doe@example.com",
-      score: 85,
-      passingScore: 70,
-      isPassed: true,
-      totalQuestions: 10,
-      correctAnswers: 8,
-      attemptDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
-      timeTaken: 1200,
-    },
-    {
-      id: "result2",
-      quizId: "1",
-      userId: "user2",
-      userName: "Jane Smith",
-      userEmail: "jane.smith@example.com",
-      score: 92,
-      passingScore: 70,
-      isPassed: true,
-      totalQuestions: 10,
-      correctAnswers: 9,
-      attemptDate: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
-      timeTaken: 950,
-    },
-    {
-      id: "result3",
-      quizId: "1",
-      userId: "user3",
-      userName: "Michael Johnson",
-      userEmail: "michael.j@example.com",
-      score: 78,
-      passingScore: 70,
-      isPassed: true,
-      totalQuestions: 10,
-      correctAnswers: 7,
-      attemptDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
-      timeTaken: 1450,
-    },
-    {
-      id: "result4",
-      quizId: "1",
-      userId: "user4",
-      userName: "Sarah Williams",
-      userEmail: "sarah.w@example.com",
-      score: 88,
-      passingScore: 70,
-      isPassed: true,
-      totalQuestions: 10,
-      correctAnswers: 8,
-      attemptDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
-      timeTaken: 1100,
-    },
-    {
-      id: "result5",
-      quizId: "2",
-      userId: "user5",
-      userName: "David Brown",
-      userEmail: "david.brown@example.com",
-      score: 95,
-      passingScore: 75,
-      isPassed: true,
-      totalQuestions: 8,
-      correctAnswers: 7,
-      attemptDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
-      timeTaken: 1800,
-    },
-    {
-      id: "result6",
-      quizId: "2",
-      userId: "user6",
-      userName: "Emily Davis",
-      userEmail: "emily.d@example.com",
-      score: 81,
-      passingScore: 75,
-      isPassed: true,
-      totalQuestions: 8,
-      correctAnswers: 6,
-      attemptDate: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
-      timeTaken: 2100,
-    },
-  ];
+  private readonly STORAGE_KEY_QUIZZES = "quiz_app_quizzes";
+  private readonly STORAGE_KEY_RESULTS = "quiz_app_results";
 
-  private quizzes: Quiz[] = [
-    {
-      id: "1",
-      courseId: "1",
-      title: "Angular Fundamentals Quiz",
-      description: "Test your knowledge of Angular basics and components",
-      passingScore: 70,
-      shuffleQuestions: true,
-      allowRetake: true,
-      duration: 30,
-      questions: [
-        {
-          id: "q1",
-          quizIds: ["1"],
-          type: "single_choice",
-          question: "What is Angular?",
-          options: [
-            { id: "o1", text: "A JavaScript framework", isCorrect: true },
-            { id: "o2", text: "A programming language", isCorrect: false },
-            { id: "o3", text: "A CSS framework", isCorrect: false },
-            { id: "o4", text: "A database", isCorrect: false },
-          ],
-          explanation: "Angular is a JavaScript framework for building web applications.",
-          hint: "Think about what Angular is used for in web development",
-          difficulty: "easy",
-          points: 1,
-          order: 1,
-        },
-        {
-          id: "q2",
-          quizIds: ["1"],
-          type: "multiple_choice",
-          question: "Which are valid Angular decorators? (Select all that apply)",
-          options: [
-            { id: "o5", text: "@Component", isCorrect: true },
-            { id: "o6", text: "@Injectable", isCorrect: true },
-            { id: "o7", text: "@Function", isCorrect: false },
-            { id: "o8", text: "@Directive", isCorrect: true },
-          ],
-          explanation: "@Component, @Injectable, and @Directive are valid Angular decorators.",
-          hint: "Check Angular's official documentation for decorator names",
-          difficulty: "medium",
-          points: 3,
-          order: 2,
-        },
-        {
-          id: "q3",
-          quizIds: ["1"],
-          type: "true_false",
-          question: "Angular uses TypeScript by default.",
-          correctAnswer: "true",
-          explanation: "Yes, Angular is built with TypeScript and uses it as its primary language.",
-          difficulty: "easy",
-          points: 1,
-          order: 3,
-        },
-      ],
-      isPublished: true,
-      createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
-      updatedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
-    },
-    {
-      id: "2",
-      courseId: "2",
-      title: "Python Basics Assessment",
-      description: "Assess your understanding of Python fundamentals",
-      passingScore: 75,
-      shuffleQuestions: false,
-      allowRetake: false,
-      duration: 45,
-      questions: [
-        {
-          id: "q4",
-          quizIds: ["2"],
-          type: "single_choice",
-          question: "What is Python?",
-          options: [
-            { id: "o9", text: "A snake species", isCorrect: false },
-            { id: "o10", text: "A programming language", isCorrect: true },
-            { id: "o11", text: "A web browser", isCorrect: false },
-            { id: "o12", text: "A database system", isCorrect: false },
-          ],
-          explanation: "Python is a popular programming language.",
-          difficulty: "easy",
-          points: 1,
-          order: 1,
-        },
-      ],
-      isPublished: true,
-      createdAt: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000),
-      updatedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
-    },
-    {
-      id: "3",
-      courseId: "3",
-      title: "React Hooks Quiz",
-      description: "Master React Hooks and state management",
-      passingScore: 80,
-      shuffleQuestions: true,
-      allowRetake: true,
-      duration: 40,
-      questions: [],
-      isPublished: false,
-      createdAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000),
-      updatedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
-    },
-  ];
+  private quizzes: Quiz[];
+  private quizResults: QuizResult[];
+
+  constructor() {
+    this.quizzes = this.loadQuizzesFromStorage();
+    this.quizResults = this.loadResultsFromStorage();
+  }
+
+  private getDefaultQuizzes(): Quiz[] {
+    return [
+      {
+        id: "1",
+        courseId: "1",
+        title: "Angular Fundamentals Quiz",
+        description: "Test your knowledge of Angular basics and components",
+        passingScore: 70,
+        shuffleQuestions: true,
+        allowRetake: true,
+        duration: 30,
+        questions: [
+          {
+            id: "q1",
+            quizIds: ["1"],
+            type: "single_choice",
+            question: "What is Angular?",
+            options: [
+              { id: "o1", text: "A JavaScript framework", isCorrect: true },
+              { id: "o2", text: "A programming language", isCorrect: false },
+              { id: "o3", text: "A CSS framework", isCorrect: false },
+              { id: "o4", text: "A database", isCorrect: false },
+            ],
+            explanation: "Angular is a JavaScript framework for building web applications.",
+            hint: "Think about what Angular is used for in web development",
+            difficulty: "easy",
+            points: 1,
+            order: 1,
+          },
+          {
+            id: "q2",
+            quizIds: ["1"],
+            type: "multiple_choice",
+            question: "Which are valid Angular decorators? (Select all that apply)",
+            options: [
+              { id: "o5", text: "@Component", isCorrect: true },
+              { id: "o6", text: "@Injectable", isCorrect: true },
+              { id: "o7", text: "@Function", isCorrect: false },
+              { id: "o8", text: "@Directive", isCorrect: true },
+            ],
+            explanation: "@Component, @Injectable, and @Directive are valid Angular decorators.",
+            hint: "Check Angular's official documentation for decorator names",
+            difficulty: "medium",
+            points: 3,
+            order: 2,
+          },
+          {
+            id: "q3",
+            quizIds: ["1"],
+            type: "true_false",
+            question: "Angular uses TypeScript by default.",
+            correctAnswer: "true",
+            explanation: "Yes, Angular is built with TypeScript and uses it as its primary language.",
+            difficulty: "easy",
+            points: 1,
+            order: 3,
+          },
+        ],
+        isPublished: true,
+        createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: "2",
+        courseId: "2",
+        title: "Python Basics Assessment",
+        description: "Assess your understanding of Python fundamentals",
+        passingScore: 75,
+        shuffleQuestions: false,
+        allowRetake: false,
+        duration: 45,
+        questions: [
+          {
+            id: "q4",
+            quizIds: ["2"],
+            type: "single_choice",
+            question: "What is Python?",
+            options: [
+              { id: "o9", text: "A snake species", isCorrect: false },
+              { id: "o10", text: "A programming language", isCorrect: true },
+              { id: "o11", text: "A web browser", isCorrect: false },
+              { id: "o12", text: "A database system", isCorrect: false },
+            ],
+            explanation: "Python is a popular programming language.",
+            difficulty: "easy",
+            points: 1,
+            order: 1,
+          },
+        ],
+        isPublished: true,
+        createdAt: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+      },
+      {
+        id: "3",
+        courseId: "3",
+        title: "React Hooks Quiz",
+        description: "Master React Hooks and state management",
+        passingScore: 80,
+        shuffleQuestions: true,
+        allowRetake: true,
+        duration: 40,
+        questions: [],
+        isPublished: false,
+        createdAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000),
+        updatedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+      },
+    ];
+  }
+
+  private getDefaultResults(): QuizResult[] {
+    return [
+      {
+        id: "result1",
+        quizId: "1",
+        userId: "user1",
+        userName: "John Doe",
+        userEmail: "john.doe@example.com",
+        score: 85,
+        passingScore: 70,
+        isPassed: true,
+        totalQuestions: 10,
+        correctAnswers: 8,
+        attemptDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+        timeTaken: 1200,
+      },
+      {
+        id: "result2",
+        quizId: "1",
+        userId: "user2",
+        userName: "Jane Smith",
+        userEmail: "jane.smith@example.com",
+        score: 92,
+        passingScore: 70,
+        isPassed: true,
+        totalQuestions: 10,
+        correctAnswers: 9,
+        attemptDate: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+        timeTaken: 950,
+      },
+      {
+        id: "result3",
+        quizId: "1",
+        userId: "user3",
+        userName: "Michael Johnson",
+        userEmail: "michael.j@example.com",
+        score: 78,
+        passingScore: 70,
+        isPassed: true,
+        totalQuestions: 10,
+        correctAnswers: 7,
+        attemptDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        timeTaken: 1450,
+      },
+      {
+        id: "result4",
+        quizId: "1",
+        userId: "user4",
+        userName: "Sarah Williams",
+        userEmail: "sarah.w@example.com",
+        score: 88,
+        passingScore: 70,
+        isPassed: true,
+        totalQuestions: 10,
+        correctAnswers: 8,
+        attemptDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+        timeTaken: 1100,
+      },
+      {
+        id: "result5",
+        quizId: "2",
+        userId: "user5",
+        userName: "David Brown",
+        userEmail: "david.brown@example.com",
+        score: 95,
+        passingScore: 75,
+        isPassed: true,
+        totalQuestions: 8,
+        correctAnswers: 7,
+        attemptDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        timeTaken: 1800,
+      },
+      {
+        id: "result6",
+        quizId: "2",
+        userId: "user6",
+        userName: "Emily Davis",
+        userEmail: "emily.d@example.com",
+        score: 81,
+        passingScore: 75,
+        isPassed: true,
+        totalQuestions: 8,
+        correctAnswers: 6,
+        attemptDate: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
+        timeTaken: 2100,
+      },
+    ];
+  }
+
+  private loadQuizzesFromStorage(): Quiz[] {
+    try {
+      const stored = localStorage.getItem(this.STORAGE_KEY_QUIZZES);
+      if (stored) {
+        const quizzes = JSON.parse(stored) as Quiz[];
+        quizzes.forEach((quiz) => {
+          quiz.createdAt = new Date(quiz.createdAt);
+          quiz.updatedAt = new Date(quiz.updatedAt);
+        });
+        return quizzes;
+      }
+    } catch (error) {
+      console.error("Error loading quizzes from storage:", error);
+    }
+    return this.getDefaultQuizzes();
+  }
+
+  private loadResultsFromStorage(): QuizResult[] {
+    try {
+      const stored = localStorage.getItem(this.STORAGE_KEY_RESULTS);
+      if (stored) {
+        const results = JSON.parse(stored) as QuizResult[];
+        results.forEach((result) => {
+          result.attemptDate = new Date(result.attemptDate);
+        });
+        return results;
+      }
+    } catch (error) {
+      console.error("Error loading results from storage:", error);
+    }
+    return this.getDefaultResults();
+  }
+
+  private saveQuizzesToStorage(): void {
+    try {
+      localStorage.setItem(this.STORAGE_KEY_QUIZZES, JSON.stringify(this.quizzes));
+    } catch (error) {
+      console.error("Error saving quizzes to storage:", error);
+    }
+  }
+
+  private saveResultsToStorage(): void {
+    try {
+      localStorage.setItem(this.STORAGE_KEY_RESULTS, JSON.stringify(this.quizResults));
+    } catch (error) {
+      console.error("Error saving results to storage:", error);
+    }
+  }
 
   getQuizzes(): Observable<Quiz[]> {
     return of(this.quizzes);
@@ -237,6 +301,7 @@ export class QuizService {
       updatedAt: new Date(),
     };
     this.quizzes.push(newQuiz);
+    this.saveQuizzesToStorage();
     return of(newQuiz);
   }
 
@@ -248,6 +313,7 @@ export class QuizService {
         ...updates,
         updatedAt: new Date(),
       };
+      this.saveQuizzesToStorage();
       return of(this.quizzes[quizIndex]);
     }
     return of(undefined);
@@ -256,6 +322,9 @@ export class QuizService {
   deleteQuiz(id: string): Observable<boolean> {
     const initialLength = this.quizzes.length;
     this.quizzes = this.quizzes.filter((quiz) => quiz.id !== id);
+    if (this.quizzes.length < initialLength) {
+      this.saveQuizzesToStorage();
+    }
     return of(this.quizzes.length < initialLength);
   }
 
@@ -280,6 +349,7 @@ export class QuizService {
     const quiz = this.quizzes.find((q) => q.id === quizId);
     if (quiz) {
       quiz.questions.push(newQuestion);
+      this.saveQuizzesToStorage();
     }
     return of(newQuestion);
   }
@@ -303,6 +373,7 @@ export class QuizService {
         questionCopy.quizIds.push(quizId);
       }
       quiz.questions.push(questionCopy);
+      this.saveQuizzesToStorage();
       return of(true);
     }
     return of(false);
@@ -316,6 +387,9 @@ export class QuizService {
       quiz.questions.forEach((q, index) => {
         q.order = index + 1;
       });
+      if (quiz.questions.length < initialLength) {
+        this.saveQuizzesToStorage();
+      }
       return of(quiz.questions.length < initialLength);
     }
     return of(false);
@@ -334,6 +408,7 @@ export class QuizService {
           ...quiz.questions[questionIndex],
           ...updates,
         };
+        this.saveQuizzesToStorage();
         return of(quiz.questions[questionIndex]);
       }
     }
@@ -356,6 +431,7 @@ export class QuizService {
         }
       });
       quiz.questions = newOrder;
+      this.saveQuizzesToStorage();
       return of(true);
     }
     return of(false);
@@ -376,6 +452,7 @@ export class QuizService {
         quiz.questions.forEach((q, i) => {
           q.order = i + 1;
         });
+        this.saveQuizzesToStorage();
         return of(true);
       }
     }
@@ -462,6 +539,7 @@ export class QuizService {
       });
     }
 
+    this.saveQuizzesToStorage();
     return of(newQuestion);
   }
 
@@ -475,6 +553,10 @@ export class QuizService {
         deleted = true;
       }
     });
+
+    if (deleted) {
+      this.saveQuizzesToStorage();
+    }
 
     return of(deleted);
   }
