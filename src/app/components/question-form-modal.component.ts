@@ -286,6 +286,7 @@ import { QuizService } from "../services/quiz.service";
 export class QuestionFormModalComponent implements OnChanges {
   @Input() isOpen = false;
   @Input() editingQuestion: Question | null = null;
+  @Input() globalMode = false;
   @Output() close = new EventEmitter<void>();
   @Output() submit = new EventEmitter<Question>();
 
