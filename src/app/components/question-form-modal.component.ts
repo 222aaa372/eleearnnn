@@ -1,7 +1,20 @@
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from "@angular/core";
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  OnChanges,
+  SimpleChanges,
+} from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { Question, QuestionType, QuestionDifficulty, Option, Quiz } from "../models";
+import {
+  Question,
+  QuestionType,
+  QuestionDifficulty,
+  Option,
+  Quiz,
+} from "../models";
 import { QuizService } from "../services/quiz.service";
 
 @Component({
@@ -19,7 +32,9 @@ import { QuizService } from "../services/quiz.service";
         (click)="$event.stopPropagation()"
       >
         <!-- Header -->
-        <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+        <div
+          class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between"
+        >
           <h2 class="text-xl font-bold text-gray-900">
             {{ editingQuestion ? "Edit Question" : "Add New Question" }}
           </h2>
@@ -47,8 +62,11 @@ import { QuizService } from "../services/quiz.service";
               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition resize-none"
               required
             ></textarea>
-            <span *ngIf="errors['question']" class="text-red-500 text-sm mt-1 block">
-              {{ errors['question'] }}
+            <span
+              *ngIf="errors['question']"
+              class="text-red-500 text-sm mt-1 block"
+            >
+              {{ errors["question"] }}
             </span>
           </div>
 
@@ -64,8 +82,12 @@ import { QuizService } from "../services/quiz.service";
               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
               required
             >
-              <option value="single_choice">Single Choice (One correct answer)</option>
-              <option value="multiple_choice">Multiple Choice (Multiple correct answers)</option>
+              <option value="single_choice">
+                Single Choice (One correct answer)
+              </option>
+              <option value="multiple_choice">
+                Multiple Choice (Multiple correct answers)
+              </option>
               <option value="true_false">True/False</option>
               <option value="short_answer">Short Answer/Essay</option>
             </select>
@@ -78,7 +100,10 @@ import { QuizService } from "../services/quiz.service";
                 Options <span class="text-red-500">*</span>
               </label>
               <button
-                *ngIf="formData.type === 'single_choice' || formData.type === 'multiple_choice'"
+                *ngIf="
+                  formData.type === 'single_choice' ||
+                  formData.type === 'multiple_choice'
+                "
                 type="button"
                 (click)="addOption()"
                 class="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 transition-colors"
@@ -125,15 +150,26 @@ import { QuizService } from "../services/quiz.service";
               </div>
             </div>
 
-            <span *ngIf="errors['options']" class="text-red-500 text-sm mt-2 block">
-              {{ errors['options'] }}
+            <span
+              *ngIf="errors['options']"
+              class="text-red-500 text-sm mt-2 block"
+            >
+              {{ errors["options"] }}
             </span>
           </div>
 
           <!-- Correct Answer (for short_answer and true_false) -->
-          <div *ngIf="formData.type === 'short_answer' || formData.type === 'true_false'">
+          <div
+            *ngIf="
+              formData.type === 'short_answer' || formData.type === 'true_false'
+            "
+          >
             <label class="block text-sm font-medium text-gray-700 mb-2">
-              {{ formData.type === 'true_false' ? 'Correct Answer' : 'Correct Answer(s)' }}
+              {{
+                formData.type === "true_false"
+                  ? "Correct Answer"
+                  : "Correct Answer(s)"
+              }}
               <span class="text-red-500">*</span>
             </label>
             <div *ngIf="formData.type === 'true_false'" class="flex gap-4">
@@ -167,8 +203,11 @@ import { QuizService } from "../services/quiz.service";
               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition resize-none"
               required
             ></textarea>
-            <span *ngIf="errors['correctAnswer']" class="text-red-500 text-sm mt-1 block">
-              {{ errors['correctAnswer'] }}
+            <span
+              *ngIf="errors['correctAnswer']"
+              class="text-red-500 text-sm mt-1 block"
+            >
+              {{ errors["correctAnswer"] }}
             </span>
           </div>
 
@@ -218,8 +257,11 @@ import { QuizService } from "../services/quiz.service";
                 <option value="medium">Medium</option>
                 <option value="hard">Hard</option>
               </select>
-              <span *ngIf="errors['difficulty']" class="text-red-500 text-sm mt-1 block">
-                {{ errors['difficulty'] }}
+              <span
+                *ngIf="errors['difficulty']"
+                class="text-red-500 text-sm mt-1 block"
+              >
+                {{ errors["difficulty"] }}
               </span>
             </div>
 
@@ -237,14 +279,20 @@ import { QuizService } from "../services/quiz.service";
                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
                 required
               />
-              <span *ngIf="errors['points']" class="text-red-500 text-sm mt-1 block">
-                {{ errors['points'] }}
+              <span
+                *ngIf="errors['points']"
+                class="text-red-500 text-sm mt-1 block"
+              >
+                {{ errors["points"] }}
               </span>
             </div>
           </div>
 
           <!-- Related Quizzes -->
-          <div *ngIf="editingQuestion && relatedQuizzes.length > 0" class="bg-blue-50 rounded-lg p-4">
+          <div
+            *ngIf="editingQuestion && relatedQuizzes.length > 0"
+            class="bg-blue-50 rounded-lg p-4"
+          >
             <label class="block text-sm font-medium text-gray-700 mb-3">
               📚 Used in Quizzes
             </label>
@@ -254,7 +302,9 @@ import { QuizService } from "../services/quiz.service";
                 class="flex items-center gap-2 bg-white rounded px-3 py-2"
               >
                 <span class="text-blue-600">✓</span>
-                <span class="text-sm font-medium text-gray-900">{{ quiz.title }}</span>
+                <span class="text-sm font-medium text-gray-900">{{
+                  quiz.title
+                }}</span>
               </div>
             </div>
             <p class="text-xs text-gray-600 mt-2">
@@ -309,7 +359,7 @@ export class QuestionFormModalComponent implements OnChanges {
   constructor(private quizService: QuizService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['isOpen']?.currentValue === true) {
+    if (changes["isOpen"]?.currentValue === true) {
       if (this.editingQuestion) {
         this.formData = { ...this.editingQuestion };
         if (!this.formData.options) {
@@ -379,7 +429,9 @@ export class QuestionFormModalComponent implements OnChanges {
     if (!this.formData.options) {
       this.formData.options = [];
     }
-    const newId = (Math.max(...this.formData.options.map((o) => parseInt(o.id))) + 1).toString();
+    const newId = (
+      Math.max(...this.formData.options.map((o) => parseInt(o.id))) + 1
+    ).toString();
     this.formData.options.push({ id: newId, text: "", isCorrect: false });
   }
 
@@ -401,38 +453,44 @@ export class QuestionFormModalComponent implements OnChanges {
     this.errors = {};
 
     if (!this.formData.question?.trim()) {
-      this.errors['question'] = "Question text is required";
+      this.errors["question"] = "Question text is required";
     }
 
     if (!this.formData.difficulty) {
-      this.errors['difficulty'] = "Difficulty level is required";
+      this.errors["difficulty"] = "Difficulty level is required";
     }
 
     if (!this.formData.points || this.formData.points <= 0) {
-      this.errors['points'] = "Points must be greater than 0";
+      this.errors["points"] = "Points must be greater than 0";
     }
 
-    if (this.formData.type === "single_choice" || this.formData.type === "multiple_choice") {
+    if (
+      this.formData.type === "single_choice" ||
+      this.formData.type === "multiple_choice"
+    ) {
       if (!this.formData.options || this.formData.options.length < 2) {
-        this.errors['options'] = "At least 2 options are required";
+        this.errors["options"] = "At least 2 options are required";
       }
 
-      const hasEmptyOptions = this.formData.options?.some((o) => !o.text?.trim());
+      const hasEmptyOptions = this.formData.options?.some(
+        (o) => !o.text?.trim(),
+      );
       if (hasEmptyOptions) {
-        this.errors['options'] = "All option texts must be filled";
+        this.errors["options"] = "All option texts must be filled";
       }
 
       const hasCorrectAnswer = this.formData.options?.some((o) => o.isCorrect);
       if (!hasCorrectAnswer) {
-        this.errors['options'] = "At least one option must be marked as correct";
+        this.errors["options"] =
+          "At least one option must be marked as correct";
       }
     } else if (this.formData.type === "true_false") {
       if (!this.formData.correctAnswer) {
-        this.errors['correctAnswer'] = "Please select the correct answer";
+        this.errors["correctAnswer"] = "Please select the correct answer";
       }
     } else if (this.formData.type === "short_answer") {
       if (!this.formData.correctAnswer?.toString().trim()) {
-        this.errors['correctAnswer'] = "Correct answer is required";
+        this.errors["correctAnswer"] = "Correct answer is required";
       }
     }
 

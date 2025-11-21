@@ -51,7 +51,10 @@ export const routes: Routes = [
           { path: "courses/:id", component: PlaceholderComponent },
           { path: "quizzes", component: AdminQuizzesComponent },
           { path: "questions", component: AdminQuestionsComponent },
-          { path: "quizzes/:quizId/questions", component: AdminManageQuestionsComponent },
+          {
+            path: "quizzes/:quizId/questions",
+            component: AdminManageQuestionsComponent,
+          },
           { path: "quizzes/:id", component: PlaceholderComponent },
           { path: "certificates", component: AdminCertificatesComponent },
           { path: "modules", component: PlaceholderComponent },

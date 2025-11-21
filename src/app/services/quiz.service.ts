@@ -40,7 +40,8 @@ export class QuizService {
               { id: "o3", text: "A CSS framework", isCorrect: false },
               { id: "o4", text: "A database", isCorrect: false },
             ],
-            explanation: "Angular is a JavaScript framework for building web applications.",
+            explanation:
+              "Angular is a JavaScript framework for building web applications.",
             hint: "Think about what Angular is used for in web development",
             difficulty: "easy",
             points: 1,
@@ -50,14 +51,16 @@ export class QuizService {
             id: "q2",
             quizIds: ["1"],
             type: "multiple_choice",
-            question: "Which are valid Angular decorators? (Select all that apply)",
+            question:
+              "Which are valid Angular decorators? (Select all that apply)",
             options: [
               { id: "o5", text: "@Component", isCorrect: true },
               { id: "o6", text: "@Injectable", isCorrect: true },
               { id: "o7", text: "@Function", isCorrect: false },
               { id: "o8", text: "@Directive", isCorrect: true },
             ],
-            explanation: "@Component, @Injectable, and @Directive are valid Angular decorators.",
+            explanation:
+              "@Component, @Injectable, and @Directive are valid Angular decorators.",
             hint: "Check Angular's official documentation for decorator names",
             difficulty: "medium",
             points: 3,
@@ -69,7 +72,8 @@ export class QuizService {
             type: "true_false",
             question: "Angular uses TypeScript by default.",
             correctAnswer: "true",
-            explanation: "Yes, Angular is built with TypeScript and uses it as its primary language.",
+            explanation:
+              "Yes, Angular is built with TypeScript and uses it as its primary language.",
             difficulty: "easy",
             points: 1,
             order: 3,
@@ -251,7 +255,10 @@ export class QuizService {
 
   private saveQuizzesToStorage(): void {
     try {
-      localStorage.setItem(this.STORAGE_KEY_QUIZZES, JSON.stringify(this.quizzes));
+      localStorage.setItem(
+        this.STORAGE_KEY_QUIZZES,
+        JSON.stringify(this.quizzes),
+      );
     } catch (error) {
       console.error("Error saving quizzes to storage:", error);
     }
@@ -259,7 +266,10 @@ export class QuizService {
 
   private saveResultsToStorage(): void {
     try {
-      localStorage.setItem(this.STORAGE_KEY_RESULTS, JSON.stringify(this.quizResults));
+      localStorage.setItem(
+        this.STORAGE_KEY_RESULTS,
+        JSON.stringify(this.quizResults),
+      );
     } catch (error) {
       console.error("Error saving results to storage:", error);
     }
@@ -340,7 +350,10 @@ export class QuizService {
     return of(allQuestions);
   }
 
-  addQuestion(quizId: string, question: Omit<Question, "id">): Observable<Question> {
+  addQuestion(
+    quizId: string,
+    question: Omit<Question, "id">,
+  ): Observable<Question> {
     const newQuestion: Question = {
       ...question,
       id: Date.now().toString(),
@@ -379,7 +392,10 @@ export class QuizService {
     return of(false);
   }
 
-  removeQuestionFromQuiz(quizId: string, questionId: string): Observable<boolean> {
+  removeQuestionFromQuiz(
+    quizId: string,
+    questionId: string,
+  ): Observable<boolean> {
     const quiz = this.quizzes.find((q) => q.id === quizId);
     if (quiz) {
       const initialLength = quiz.questions.length;
@@ -402,7 +418,9 @@ export class QuizService {
   ): Observable<Question | undefined> {
     const quiz = this.quizzes.find((q) => q.id === quizId);
     if (quiz) {
-      const questionIndex = quiz.questions.findIndex((q) => q.id === questionId);
+      const questionIndex = quiz.questions.findIndex(
+        (q) => q.id === questionId,
+      );
       if (questionIndex > -1) {
         quiz.questions[questionIndex] = {
           ...quiz.questions[questionIndex],
@@ -419,7 +437,10 @@ export class QuizService {
     return this.removeQuestionFromQuiz(quizId, questionId);
   }
 
-  reorderQuestions(quizId: string, orderedQuestionIds: string[]): Observable<boolean> {
+  reorderQuestions(
+    quizId: string,
+    orderedQuestionIds: string[],
+  ): Observable<boolean> {
     const quiz = this.quizzes.find((q) => q.id === quizId);
     if (quiz) {
       const newOrder: Question[] = [];
@@ -437,7 +458,11 @@ export class QuizService {
     return of(false);
   }
 
-  moveQuestion(quizId: string, questionId: string, direction: "up" | "down"): Observable<boolean> {
+  moveQuestion(
+    quizId: string,
+    questionId: string,
+    direction: "up" | "down",
+  ): Observable<boolean> {
     const quiz = this.quizzes.find((q) => q.id === quizId);
     if (quiz) {
       const index = quiz.questions.findIndex((q) => q.id === questionId);
@@ -469,10 +494,14 @@ export class QuizService {
     const totalQuizzes = this.quizzes.length;
     const publishedQuizzes = this.quizzes.filter((q) => q.isPublished).length;
     const unpublishedQuizzes = totalQuizzes - publishedQuizzes;
-    const totalQuestions = this.quizzes.reduce((sum, q) => sum + q.questions.length, 0);
+    const totalQuestions = this.quizzes.reduce(
+      (sum, q) => sum + q.questions.length,
+      0,
+    );
     const averagePassingScore =
       this.quizzes.length > 0
-        ? this.quizzes.reduce((sum, q) => sum + q.passingScore, 0) / this.quizzes.length
+        ? this.quizzes.reduce((sum, q) => sum + q.passingScore, 0) /
+          this.quizzes.length
         : 0;
 
     return of({
@@ -488,9 +517,12 @@ export class QuizService {
     const results = this.quizResults.filter(
       (result) => result.quizId === quizId && result.isPassed,
     );
-    return of(results.sort((a, b) =>
-      new Date(b.attemptDate).getTime() - new Date(a.attemptDate).getTime()
-    ));
+    return of(
+      results.sort(
+        (a, b) =>
+          new Date(b.attemptDate).getTime() - new Date(a.attemptDate).getTime(),
+      ),
+    );
   }
 
   getQuizResultStats(quizId: string): Observable<{
