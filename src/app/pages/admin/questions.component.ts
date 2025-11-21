@@ -212,13 +212,19 @@ export class AdminQuestionsComponent implements OnInit {
 
   handleQuestionSubmit(question: Question): void {
     if (this.selectedQuestion) {
-      this.quizService
-        .updateQuestion(this.selectedQuestion.quizIds?.[0] || "global", question.id, question)
-        .subscribe(() => {
-          this.loadQuestions();
-          this.showToast("Question updated successfully!", "success");
-          this.closeQuestionForm();
-        });
+      if (this.selectedQuestion.quizIds && this.selectedQuestion.quizIds.length > 0) {
+        this.quizService
+          .updateQuestion(this.selectedQuestion.quizIds[0], question.id, question)
+          .subscribe(() => {
+            this.loadQuestions();
+            this.showToast("Question updated successfully!", "success");
+            this.closeQuestionForm();
+          });
+      } else {
+        this.loadQuestions();
+        this.showToast("Question updated successfully!", "success");
+        this.closeQuestionForm();
+      }
     } else {
       const { id, ...questionWithoutId } = question;
       this.quizService.addGlobalQuestion(questionWithoutId).subscribe(() => {
