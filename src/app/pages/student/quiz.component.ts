@@ -1,6 +1,8 @@
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
+import { FormsModule } from "@angular/forms";
 import { ActivatedRoute, Router, RouterModule } from "@angular/router";
+import { Location } from "@angular/common";
 import { QuizService } from "../../services/quiz.service";
 import { EnrollmentService } from "../../services/enrollment.service";
 import { AuthService } from "../../services/auth.service";
@@ -9,7 +11,7 @@ import { Quiz, Question, QuizResult } from "../../models";
 @Component({
   selector: "app-quiz",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, FormsModule],
   template: `
     <div class="min-h-screen bg-gray-50">
       <!-- Loading State -->
@@ -218,15 +220,18 @@ export class QuizComponent implements OnInit {
   selectedAnswers: { [key: string]: any } = {};
   showHint = false;
   timeRemaining = 0;
-  currentUser = this.authService.getCurrentUser();
+  currentUser: any;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    private location: Location,
     private quizService: QuizService,
     private enrollmentService: EnrollmentService,
     private authService: AuthService,
-  ) {}
+  ) {
+    this.currentUser = this.authService.getCurrentUser();
+  }
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {
@@ -375,15 +380,15 @@ export class QuizComponent implements OnInit {
     }
 
     if (question.type === "short_answer") {
-      return (
-        userAnswer?.toLowerCase() === question.correctAnswer?.toLowerCase()
-      );
+      const userStr = typeof userAnswer === "string" ? userAnswer.toLowerCase() : "";
+      const correctStr = typeof question.correctAnswer === "string" ? question.correctAnswer.toLowerCase() : "";
+      return userStr === correctStr;
     }
 
     return false;
   }
 
   goBack(): void {
-    this.router.back();
+    this.location.back();
   }
 }
