@@ -52,56 +52,63 @@ import { Enrollment, Course } from "../../models";
           <h2 class="text-2xl font-bold text-gray-900 mb-6">
             Continue Learning
           </h2>
-          <div class="space-y-4">
-            <div
-              class="flex gap-4 p-4 border border-gray-200 rounded-lg hover:border-blue-300 bg-white"
+          <div *ngIf="continueLearningCourses.length === 0" class="bg-white rounded-lg shadow-sm p-12 text-center">
+            <svg
+              class="mx-auto h-12 w-12 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              <div
-                class="flex-shrink-0 w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg"
-              ></div>
-              <div class="flex-1">
-                <h3 class="font-bold text-gray-900">
-                  Advanced Web Development
-                </h3>
-                <p class="text-sm text-gray-600 mt-1">
-                  Module 3 of 8 • 45% complete
-                </p>
-                <div class="mt-3 w-full bg-gray-200 rounded-full h-2">
-                  <div
-                    class="bg-blue-600 h-2 rounded-full"
-                    style="width: 45%"
-                  ></div>
-                </div>
-              </div>
-              <button
-                class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm"
-              >
-                Continue
-              </button>
-            </div>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 17s4.5 10.747 10 10.747m0-13c5.5 0 10 4.745 10 10.747M2.257 8.257l5.858 5.858M18.886 18.886l5.858 5.858"
+              ></path>
+            </svg>
+            <h3 class="mt-4 text-lg font-medium text-gray-900">
+              No active courses
+            </h3>
+            <p class="mt-2 text-gray-600">Enroll in a course to get started</p>
+            <button
+              routerLink="/courses"
+              class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm"
+            >
+              Browse Courses
+            </button>
+          </div>
 
+          <div *ngIf="continueLearningCourses.length > 0" class="space-y-4">
             <div
-              class="flex gap-4 p-4 border border-gray-200 rounded-lg hover:border-blue-300 bg-white"
+              *ngFor="let enrollment of continueLearningCourses"
+              class="flex gap-4 p-4 border border-gray-200 rounded-lg hover:border-blue-300 bg-white transition-colors"
             >
               <div
-                class="flex-shrink-0 w-24 h-24 bg-gradient-to-br from-green-400 to-green-600 rounded-lg"
-              ></div>
+                class="flex-shrink-0 w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg overflow-hidden"
+              >
+                <img
+                  *ngIf="getCourseForEnrollment(enrollment)?.thumbnail"
+                  [src]="getCourseForEnrollment(enrollment)?.thumbnail"
+                  alt="Course thumbnail"
+                  class="w-full h-full object-cover"
+                />
+              </div>
               <div class="flex-1">
                 <h3 class="font-bold text-gray-900">
-                  Digital Marketing Fundamentals
+                  {{ getCourseForEnrollment(enrollment)?.title || 'Loading...' }}
                 </h3>
                 <p class="text-sm text-gray-600 mt-1">
-                  Module 2 of 6 • 30% complete
+                  {{ enrollment.lessonProgress.filter(l => l.isCompleted).length }} of {{ enrollment.lessonProgress.length }} lessons completed • {{ enrollment.progress }}% complete
                 </p>
                 <div class="mt-3 w-full bg-gray-200 rounded-full h-2">
                   <div
-                    class="bg-green-600 h-2 rounded-full"
-                    style="width: 30%"
+                    class="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                    [style.width.%]="enrollment.progress"
                   ></div>
                 </div>
               </div>
               <button
-                class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm"
+                class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm whitespace-nowrap"
               >
                 Continue
               </button>
