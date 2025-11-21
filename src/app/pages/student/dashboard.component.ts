@@ -98,7 +98,7 @@ import { Enrollment, Course } from "../../models";
                   {{ getCourseForEnrollment(enrollment)?.title || 'Loading...' }}
                 </h3>
                 <p class="text-sm text-gray-600 mt-1">
-                  {{ enrollment.lessonProgress.filter(l => l.isCompleted).length }} of {{ enrollment.lessonProgress.length }} lessons completed • {{ enrollment.progress }}% complete
+                  {{ getCompletedLessonsCount(enrollment) }} of {{ enrollment.lessonProgress.length }} lessons completed • {{ enrollment.progress }}% complete
                 </p>
                 <div class="mt-3 w-full bg-gray-200 rounded-full h-2">
                   <div
