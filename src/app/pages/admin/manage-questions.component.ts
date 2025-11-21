@@ -497,8 +497,7 @@ export class AdminManageQuestionsComponent implements OnInit {
         });
     } else {
       this.quizService.addQuestion(this.quiz.id, question).subscribe({
-        next: (newQuestion) => {
-          this.quiz!.questions.push(newQuestion);
+        next: () => {
           this.showToast("Question added successfully!", "success");
           this.closeQuestionForm();
         },
