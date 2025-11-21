@@ -453,8 +453,8 @@ export class QuizService {
       quizIds: question.quizIds || [],
     };
 
-    if (question.quizIds && question.quizIds.length > 0) {
-      question.quizIds.forEach((quizId) => {
+    if (newQuestion.quizIds && newQuestion.quizIds.length > 0) {
+      newQuestion.quizIds.forEach((quizId) => {
         const quiz = this.quizzes.find((q) => q.id === quizId);
         if (quiz && !quiz.questions.find((q) => q.id === newQuestion.id)) {
           quiz.questions.push(newQuestion);
