@@ -1,11 +1,11 @@
 import { Component, OnInit } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import { CommonModule, Location } from "@angular/common";
 import { ActivatedRoute, RouterModule, Router } from "@angular/router";
 import { CoursesService } from "../../services/courses.service";
 import { EnrollmentService } from "../../services/enrollment.service";
 import { QuizService } from "../../services/quiz.service";
 import { AuthService } from "../../services/auth.service";
-import { Course, Quiz, Enrollment } from "../../models";
+import { Course, Quiz } from "../../models";
 
 @Component({
   selector: "app-course-detail",
@@ -114,7 +114,7 @@ import { Course, Quiz, Enrollment } from "../../models";
                 </div>
 
                 <!-- Description -->
-                <div class="prose prose-sm max-w-none mb-8">
+                <div class="mb-8">
                   <h2 class="text-2xl font-bold text-gray-900 mb-4">About This Course</h2>
                   <p class="text-gray-600 leading-relaxed">{{ course.description }}</p>
                 </div>
@@ -204,13 +204,13 @@ import { Course, Quiz, Enrollment } from "../../models";
           <h2 class="text-3xl font-bold text-gray-900 mb-8">Course Modules</h2>
           <div class="space-y-4">
             <div
-              *ngFor="let module of course.modules"
+              *ngFor="let module of course.modules; let i = index"
               class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
             >
               <div class="p-6">
                 <div class="flex items-start justify-between mb-4">
                   <div>
-                    <h3 class="text-xl font-bold text-gray-900">Module {{ course.modules.indexOf(module) + 1 }}: {{ module.title }}</h3>
+                    <h3 class="text-xl font-bold text-gray-900">Module {{ i + 1 }}: {{ module.title }}</h3>
                     <p class="text-gray-600 mt-2" *ngIf="module.description">{{ module.description }}</p>
                   </div>
                   <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">
@@ -245,11 +245,6 @@ import { Course, Quiz, Enrollment } from "../../models";
       :host {
         display: block;
       }
-
-      .prose h2 {
-        margin-top: 1.5rem;
-        margin-bottom: 1rem;
-      }
     `,
   ],
 })
@@ -258,16 +253,19 @@ export class CourseDetailComponent implements OnInit {
   courseQuizzes: Quiz[] = [];
   isEnrolled = false;
   isEnrolling = false;
-  currentUser = this.authService.getCurrentUser();
+  currentUser: any;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    private location: Location,
     private coursesService: CoursesService,
     private enrollmentService: EnrollmentService,
     private quizService: QuizService,
     private authService: AuthService,
-  ) {}
+  ) {
+    this.currentUser = this.authService.getCurrentUser();
+  }
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {
@@ -279,7 +277,7 @@ export class CourseDetailComponent implements OnInit {
 
   private loadCourse(courseId: string): void {
     this.coursesService.getCourseById(courseId).subscribe((course) => {
-      this.course = course;
+      this.course = course || null;
       if (course) {
         this.loadQuizzes(courseId);
       }
