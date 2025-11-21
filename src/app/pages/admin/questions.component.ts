@@ -203,6 +203,8 @@ import { QuestionFormModalComponent } from "../../components/question-form-modal
 })
 export class AdminQuestionsComponent implements OnInit {
   allQuestions: Question[] = [];
+  allQuizzes: Quiz[] = [];
+  selectedQuizzes: Set<string> = new Set();
   showQuestionForm = false;
   selectedQuestion: Question | null = null;
   toastMessage = "";
@@ -212,11 +214,18 @@ export class AdminQuestionsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadQuestions();
+    this.loadQuizzes();
   }
 
   loadQuestions(): void {
     this.quizService.getAllQuestions().subscribe((questions) => {
       this.allQuestions = questions;
+    });
+  }
+
+  loadQuizzes(): void {
+    this.quizService.getQuizzes().subscribe((quizzes) => {
+      this.allQuizzes = quizzes;
     });
   }
 
@@ -240,24 +249,45 @@ export class AdminQuestionsComponent implements OnInit {
 
   openAddQuestionForm(): void {
     this.selectedQuestion = null;
+    this.selectedQuizzes.clear();
     this.showQuestionForm = true;
   }
 
   editQuestion(question: Question): void {
     this.selectedQuestion = question;
+    this.selectedQuizzes = new Set(question.quizIds || []);
     this.showQuestionForm = true;
   }
 
   closeQuestionForm(): void {
     this.showQuestionForm = false;
     this.selectedQuestion = null;
+    this.selectedQuizzes.clear();
+  }
+
+  isQuizSelected(quizId: string): boolean {
+    return this.selectedQuizzes.has(quizId);
+  }
+
+  toggleQuiz(quizId: string): void {
+    if (this.selectedQuizzes.has(quizId)) {
+      this.selectedQuizzes.delete(quizId);
+    } else {
+      this.selectedQuizzes.add(quizId);
+    }
+  }
+
+  onQuestionFormSubmit(question: Question): void {
+    question.quizIds = Array.from(this.selectedQuizzes);
+    this.handleQuestionSubmit(question);
   }
 
   handleQuestionSubmit(question: Question): void {
     if (this.selectedQuestion) {
-      if (this.selectedQuestion.quizIds && this.selectedQuestion.quizIds.length > 0) {
+      const quizId = this.selectedQuestion.quizIds?.[0];
+      if (quizId) {
         this.quizService
-          .updateQuestion(this.selectedQuestion.quizIds[0], question.id, question)
+          .updateQuestion(quizId, question.id, question)
           .subscribe(() => {
             this.loadQuestions();
             this.showToast("Question updated successfully!", "success");
