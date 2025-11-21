@@ -287,7 +287,7 @@ export class CourseDetailComponent implements OnInit {
   }
 
   private loadQuizzes(courseId: string): void {
-    this.quizService.getQuizzesByCourseId(courseId).subscribe((quizzes) => {
+    this.quizService.getQuizzesByCourse(courseId).subscribe((quizzes) => {
       this.courseQuizzes = quizzes;
     });
   }
