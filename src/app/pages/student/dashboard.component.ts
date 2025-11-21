@@ -126,4 +126,49 @@ import { Enrollment, Course } from "../../models";
     `,
   ],
 })
-export class StudentDashboardComponent {}
+export class StudentDashboardComponent implements OnInit {
+  currentUserFirstName: string = "";
+  stats = {
+    totalEnrolled: 0,
+    completed: 0,
+    inProgress: 0,
+    totalProgress: 0,
+  };
+  continueLearningCourses: Enrollment[] = [];
+  allCourses: Course[] = [];
+
+  constructor(
+    private authService: AuthService,
+    private coursesService: CoursesService,
+    private enrollmentService: EnrollmentService,
+  ) {}
+
+  ngOnInit(): void {
+    const currentUser = this.authService.getCurrentUser();
+    if (currentUser) {
+      this.currentUserFirstName = currentUser.firstName;
+      this.loadEnrollmentData(currentUser.id);
+      this.loadCourses();
+    }
+  }
+
+  private loadEnrollmentData(userId: string): void {
+    this.enrollmentService.getEnrollmentStats(userId).subscribe((stats) => {
+      this.stats = stats;
+    });
+
+    this.enrollmentService.getContinueLearningCourses(userId, 5).subscribe((enrollments) => {
+      this.continueLearningCourses = enrollments;
+    });
+  }
+
+  private loadCourses(): void {
+    this.coursesService.getCourses().subscribe((courses) => {
+      this.allCourses = courses;
+    });
+  }
+
+  getCourseForEnrollment(enrollment: Enrollment): Course | undefined {
+    return this.allCourses.find((course) => course.id === enrollment.courseId);
+  }
+}
