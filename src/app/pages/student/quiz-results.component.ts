@@ -28,18 +28,8 @@ import { QuizResult } from "../../models";
             }"
           >
             <div class="mb-6">
-              <div
-                *ngIf="result.isPassed"
-                class="text-6xl mb-4"
-              >
-                🎉
-              </div>
-              <div
-                *ngIf="!result.isPassed"
-                class="text-6xl mb-4"
-              >
-                📚
-              </div>
+              <div *ngIf="result.isPassed" class="text-6xl mb-4">🎉</div>
+              <div *ngIf="!result.isPassed" class="text-6xl mb-4">📚</div>
             </div>
 
             <h1
@@ -58,7 +48,11 @@ import { QuizResult } from "../../models";
                 'text-red-600': !result.isPassed,
               }"
             >
-              {{ result.isPassed ? "You passed the quiz!" : "You need a higher score to pass" }}
+              {{
+                result.isPassed
+                  ? "You passed the quiz!"
+                  : "You need a higher score to pass"
+              }}
             </p>
           </div>
 
@@ -68,19 +62,29 @@ import { QuizResult } from "../../models";
               <!-- Score -->
               <div class="text-center">
                 <p class="text-gray-600 text-sm font-medium mb-2">Your Score</p>
-                <div class="text-5xl font-bold text-blue-600">{{ result.score }}%</div>
+                <div class="text-5xl font-bold text-blue-600">
+                  {{ result.score }}%
+                </div>
               </div>
 
               <!-- Passing Score -->
               <div class="text-center">
-                <p class="text-gray-600 text-sm font-medium mb-2">Passing Score</p>
-                <div class="text-5xl font-bold text-gray-900">{{ result.passingScore }}%</div>
+                <p class="text-gray-600 text-sm font-medium mb-2">
+                  Passing Score
+                </p>
+                <div class="text-5xl font-bold text-gray-900">
+                  {{ result.passingScore }}%
+                </div>
               </div>
 
               <!-- Correct Answers -->
               <div class="text-center">
-                <p class="text-gray-600 text-sm font-medium mb-2">Correct Answers</p>
-                <div class="text-5xl font-bold text-green-600">{{ result.correctAnswers }}/{{ result.totalQuestions }}</div>
+                <p class="text-gray-600 text-sm font-medium mb-2">
+                  Correct Answers
+                </p>
+                <div class="text-5xl font-bold text-green-600">
+                  {{ result.correctAnswers }}/{{ result.totalQuestions }}
+                </div>
               </div>
 
               <!-- Status -->
@@ -114,7 +118,9 @@ import { QuizResult } from "../../models";
                   ></div>
                 </div>
               </div>
-              <span class="text-2xl font-bold text-gray-900">{{ result.score }}%</span>
+              <span class="text-2xl font-bold text-gray-900"
+                >{{ result.score }}%</span
+              >
             </div>
           </div>
 
@@ -123,8 +129,10 @@ import { QuizResult } from "../../models";
             <h2 class="text-xl font-bold text-gray-900 mb-4">Feedback</h2>
             <div
               [ngClass]="{
-                'bg-green-50 border-l-4 border-green-500 text-green-700': result.isPassed,
-                'bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700': !result.isPassed,
+                'bg-green-50 border-l-4 border-green-500 text-green-700':
+                  result.isPassed,
+                'bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700':
+                  !result.isPassed,
               }"
               class="p-4 rounded"
             >
@@ -168,7 +176,9 @@ import { QuizResult } from "../../models";
 
         <!-- Loading State -->
         <div *ngIf="!result" class="text-center">
-          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <div
+            class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"
+          ></div>
           <p class="text-gray-600">Loading results...</p>
         </div>
       </div>

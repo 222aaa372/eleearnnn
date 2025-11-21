@@ -17,8 +17,12 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div class="flex items-center justify-between">
             <div>
-              <h1 class="text-3xl font-bold text-gray-900">Courses Management</h1>
-              <p class="text-gray-600 mt-2">Manage all courses and their content</p>
+              <h1 class="text-3xl font-bold text-gray-900">
+                Courses Management
+              </h1>
+              <p class="text-gray-600 mt-2">
+                Manage all courses and their content
+              </p>
             </div>
             <button
               (click)="openAddCourseDialog()"
@@ -68,7 +72,9 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <!-- View Toggle -->
         <div class="flex justify-end mb-6">
-          <div class="inline-flex bg-white rounded-lg shadow-sm border border-gray-200 p-1">
+          <div
+            class="inline-flex bg-white rounded-lg shadow-sm border border-gray-200 p-1"
+          >
             <button
               (click)="toggleViewMode('table')"
               [ngClass]="{
@@ -181,7 +187,10 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
         </div>
 
         <!-- Courses Table View -->
-        <div *ngIf="viewMode === 'table'" class="bg-white rounded-lg shadow-sm overflow-hidden">
+        <div
+          *ngIf="viewMode === 'table'"
+          class="bg-white rounded-lg shadow-sm overflow-hidden"
+        >
           <div class="overflow-x-auto">
             <table class="w-full">
               <thead class="bg-gray-50 border-b border-gray-200">
@@ -248,7 +257,9 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
                         </div>
                       </div>
                       <div>
-                        <p class="font-medium text-gray-900">{{ course.title }}</p>
+                        <p class="font-medium text-gray-900">
+                          {{ course.title }}
+                        </p>
                         <p class="text-gray-500 text-xs">
                           Updated:
                           {{ course.updatedAt | date: "short" }}
@@ -266,9 +277,12 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
                   <td class="px-6 py-4 text-sm">
                     <span
                       [ngClass]="{
-                        'bg-green-100 text-green-700': course.difficulty === 'beginner',
-                        'bg-yellow-100 text-yellow-700': course.difficulty === 'intermediate',
-                        'bg-red-100 text-red-700': course.difficulty === 'advanced',
+                        'bg-green-100 text-green-700':
+                          course.difficulty === 'beginner',
+                        'bg-yellow-100 text-yellow-700':
+                          course.difficulty === 'intermediate',
+                        'bg-red-100 text-red-700':
+                          course.difficulty === 'advanced',
                       }"
                       class="inline-block px-3 py-1 rounded-full text-xs font-semibold capitalize"
                     >
@@ -299,7 +313,7 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
                     <div class="flex items-center gap-1">
                       <span class="text-yellow-400">★</span>
                       <span class="text-gray-900 font-semibold">
-                        {{ (course.rating || 0) | number: "1.1-1" }}
+                        {{ course.rating || 0 | number: "1.1-1" }}
                       </span>
                     </div>
                   </td>
@@ -317,12 +331,16 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
                       <button
                         (click)="toggleCourseStatus(course)"
                         [ngClass]="{
-                          'bg-green-100 text-green-700 hover:bg-green-200': !course.isPublished,
-                          'bg-orange-100 text-orange-700 hover:bg-orange-200': course.isPublished,
+                          'bg-green-100 text-green-700 hover:bg-green-200':
+                            !course.isPublished,
+                          'bg-orange-100 text-orange-700 hover:bg-orange-200':
+                            course.isPublished,
                         }"
                         class="px-3 py-1.5 rounded font-medium transition-colors text-xs"
                         [title]="
-                          course.isPublished ? 'Unpublish course' : 'Publish course'
+                          course.isPublished
+                            ? 'Unpublish course'
+                            : 'Publish course'
                         "
                       >
                         {{ course.isPublished ? "🔒 Unpublish" : "🔓 Publish" }}
@@ -362,7 +380,9 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
             <h3 class="mt-4 text-lg font-medium text-gray-900">
               No courses found
             </h3>
-            <p class="mt-2 text-gray-600">Try adjusting your filters or add a new course</p>
+            <p class="mt-2 text-gray-600">
+              Try adjusting your filters or add a new course
+            </p>
           </div>
         </div>
 
@@ -396,7 +416,9 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
 
                 <!-- Course Info -->
                 <div class="flex-1">
-                  <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+                  <div
+                    class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4"
+                  >
                     <div>
                       <h3 class="text-xl font-bold text-gray-900">
                         {{ course.title }}
@@ -408,9 +430,12 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
                     <div class="flex flex-wrap gap-2">
                       <span
                         [ngClass]="{
-                          'bg-green-100 text-green-700': course.difficulty === 'beginner',
-                          'bg-yellow-100 text-yellow-700': course.difficulty === 'intermediate',
-                          'bg-red-100 text-red-700': course.difficulty === 'advanced',
+                          'bg-green-100 text-green-700':
+                            course.difficulty === 'beginner',
+                          'bg-yellow-100 text-yellow-700':
+                            course.difficulty === 'intermediate',
+                          'bg-red-100 text-red-700':
+                            course.difficulty === 'advanced',
                         }"
                         class="inline-block px-3 py-1 rounded-full text-xs font-semibold capitalize"
                       >
@@ -429,7 +454,9 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
                   </div>
 
                   <!-- Metadata -->
-                  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 pb-4 border-b border-gray-200">
+                  <div
+                    class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 pb-4 border-b border-gray-200"
+                  >
                     <div>
                       <p class="text-gray-600 text-xs font-medium">Category</p>
                       <p class="text-gray-900 text-sm font-semibold mt-1">
@@ -437,7 +464,9 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
                       </p>
                     </div>
                     <div>
-                      <p class="text-gray-600 text-xs font-medium">Enrollments</p>
+                      <p class="text-gray-600 text-xs font-medium">
+                        Enrollments
+                      </p>
                       <p class="text-gray-900 text-sm font-semibold mt-1">
                         {{ course.enrollmentCount || 0 }}
                       </p>
@@ -447,7 +476,7 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
                       <div class="flex items-center gap-1 mt-1">
                         <span class="text-yellow-400">★</span>
                         <span class="text-gray-900 font-semibold">
-                          {{ (course.rating || 0) | number: "1.1-1" }}
+                          {{ course.rating || 0 | number: "1.1-1" }}
                         </span>
                       </div>
                     </div>
@@ -471,12 +500,16 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
                     <button
                       (click)="toggleCourseStatus(course)"
                       [ngClass]="{
-                        'bg-green-100 text-green-700 hover:bg-green-200': !course.isPublished,
-                        'bg-orange-100 text-orange-700 hover:bg-orange-200': course.isPublished,
+                        'bg-green-100 text-green-700 hover:bg-green-200':
+                          !course.isPublished,
+                        'bg-orange-100 text-orange-700 hover:bg-orange-200':
+                          course.isPublished,
                       }"
                       class="px-4 py-2 rounded font-medium transition-colors text-sm"
                       [title]="
-                        course.isPublished ? 'Unpublish course' : 'Publish course'
+                        course.isPublished
+                          ? 'Unpublish course'
+                          : 'Publish course'
                       "
                     >
                       {{ course.isPublished ? "🔒 Unpublish" : "🔓 Publish" }}
@@ -515,7 +548,9 @@ import { CourseFormModalComponent } from "../../components/course-form-modal.com
             <h3 class="mt-4 text-lg font-medium text-gray-900">
               No courses found
             </h3>
-            <p class="mt-2 text-gray-600">Try adjusting your filters or add a new course</p>
+            <p class="mt-2 text-gray-600">
+              Try adjusting your filters or add a new course
+            </p>
           </div>
         </div>
       </div>
@@ -738,7 +773,10 @@ export class AdminCoursesComponent implements OnInit {
             this.closeFormModal();
           },
           error: () => {
-            this.showToast("Failed to update course. Please try again.", "error");
+            this.showToast(
+              "Failed to update course. Please try again.",
+              "error",
+            );
           },
         });
     } else {
@@ -778,7 +816,10 @@ export class AdminCoursesComponent implements OnInit {
           this.loadStats();
         },
         error: () => {
-          this.showToast("Failed to update course status. Please try again.", "error");
+          this.showToast(
+            "Failed to update course status. Please try again.",
+            "error",
+          );
         },
       });
   }

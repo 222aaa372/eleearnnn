@@ -23,28 +23,36 @@ import { Enrollment, Course } from "../../models";
             class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-blue-600"
           >
             <p class="text-gray-600 text-sm font-medium">Enrolled Courses</p>
-            <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.totalEnrolled }}</p>
+            <p class="text-3xl font-bold text-gray-900 mt-2">
+              {{ stats.totalEnrolled }}
+            </p>
           </div>
 
           <div
             class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-green-600"
           >
             <p class="text-gray-600 text-sm font-medium">Completed</p>
-            <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.completed }}</p>
+            <p class="text-3xl font-bold text-gray-900 mt-2">
+              {{ stats.completed }}
+            </p>
           </div>
 
           <div
             class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-purple-600"
           >
             <p class="text-gray-600 text-sm font-medium">In Progress</p>
-            <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.inProgress }}</p>
+            <p class="text-3xl font-bold text-gray-900 mt-2">
+              {{ stats.inProgress }}
+            </p>
           </div>
 
           <div
             class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-orange-600"
           >
             <p class="text-gray-600 text-sm font-medium">Overall Progress</p>
-            <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.totalProgress }}%</p>
+            <p class="text-3xl font-bold text-gray-900 mt-2">
+              {{ stats.totalProgress }}%
+            </p>
           </div>
         </div>
 
@@ -52,7 +60,10 @@ import { Enrollment, Course } from "../../models";
           <h2 class="text-2xl font-bold text-gray-900 mb-6">
             Continue Learning
           </h2>
-          <div *ngIf="continueLearningCourses.length === 0" class="bg-white rounded-lg shadow-sm p-12 text-center">
+          <div
+            *ngIf="continueLearningCourses.length === 0"
+            class="bg-white rounded-lg shadow-sm p-12 text-center"
+          >
             <svg
               class="mx-auto h-12 w-12 text-gray-400"
               fill="none"
@@ -95,10 +106,14 @@ import { Enrollment, Course } from "../../models";
               </div>
               <div class="flex-1">
                 <h3 class="font-bold text-gray-900">
-                  {{ getCourseForEnrollment(enrollment)?.title || 'Loading...' }}
+                  {{
+                    getCourseForEnrollment(enrollment)?.title || "Loading..."
+                  }}
                 </h3>
                 <p class="text-sm text-gray-600 mt-1">
-                  {{ getCompletedLessonsCount(enrollment) }} of {{ enrollment.lessonProgress.length }} lessons completed • {{ enrollment.progress }}% complete
+                  {{ getCompletedLessonsCount(enrollment) }} of
+                  {{ enrollment.lessonProgress.length }} lessons completed •
+                  {{ enrollment.progress }}% complete
                 </p>
                 <div class="mt-3 w-full bg-gray-200 rounded-full h-2">
                   <div
@@ -128,7 +143,9 @@ import { Enrollment, Course } from "../../models";
                 <h3 class="text-lg font-bold text-gray-900">Browse Courses</h3>
                 <span class="text-3xl">📚</span>
               </div>
-              <p class="text-gray-600">Explore new courses and expand your skills</p>
+              <p class="text-gray-600">
+                Explore new courses and expand your skills
+              </p>
             </a>
 
             <a
@@ -139,7 +156,9 @@ import { Enrollment, Course } from "../../models";
                 <h3 class="text-lg font-bold text-gray-900">My Achievements</h3>
                 <span class="text-3xl">🏆</span>
               </div>
-              <p class="text-gray-600">View your certificates, badges, and progress</p>
+              <p class="text-gray-600">
+                View your certificates, badges, and progress
+              </p>
             </a>
 
             <a
@@ -150,7 +169,9 @@ import { Enrollment, Course } from "../../models";
                 <h3 class="text-lg font-bold text-gray-900">My Profile</h3>
                 <span class="text-3xl">👤</span>
               </div>
-              <p class="text-gray-600">Update your profile and learning preferences</p>
+              <p class="text-gray-600">
+                Update your profile and learning preferences
+              </p>
             </a>
           </div>
         </div>
@@ -196,9 +217,11 @@ export class StudentDashboardComponent implements OnInit {
       this.stats = stats;
     });
 
-    this.enrollmentService.getContinueLearningCourses(userId, 5).subscribe((enrollments) => {
-      this.continueLearningCourses = enrollments;
-    });
+    this.enrollmentService
+      .getContinueLearningCourses(userId, 5)
+      .subscribe((enrollments) => {
+        this.continueLearningCourses = enrollments;
+      });
   }
 
   private loadCourses(): void {
@@ -212,6 +235,7 @@ export class StudentDashboardComponent implements OnInit {
   }
 
   getCompletedLessonsCount(enrollment: Enrollment): number {
-    return enrollment.lessonProgress.filter((lesson) => lesson.isCompleted).length;
+    return enrollment.lessonProgress.filter((lesson) => lesson.isCompleted)
+      .length;
   }
 }

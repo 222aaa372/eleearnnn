@@ -17,7 +17,9 @@ import { Quiz, Question, QuizResult } from "../../models";
       <!-- Loading State -->
       <div *ngIf="!quiz" class="flex items-center justify-center min-h-screen">
         <div class="text-center">
-          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <div
+            class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"
+          ></div>
           <p class="text-gray-600">Loading quiz...</p>
         </div>
       </div>
@@ -26,10 +28,14 @@ import { Quiz, Question, QuizResult } from "../../models";
       <div *ngIf="quiz" class="py-8">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <!-- Quiz Header -->
-          <div class="bg-white rounded-lg shadow-sm p-6 mb-6 border border-gray-200">
+          <div
+            class="bg-white rounded-lg shadow-sm p-6 mb-6 border border-gray-200"
+          >
             <div class="flex items-start justify-between mb-4">
               <div>
-                <h1 class="text-3xl font-bold text-gray-900">{{ quiz.title }}</h1>
+                <h1 class="text-3xl font-bold text-gray-900">
+                  {{ quiz.title }}
+                </h1>
                 <p class="text-gray-600 mt-2">{{ quiz.description }}</p>
               </div>
               <button
@@ -41,49 +47,71 @@ import { Quiz, Question, QuizResult } from "../../models";
             </div>
 
             <!-- Progress and Info -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-gray-200">
+            <div
+              class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-gray-200"
+            >
               <div>
                 <p class="text-sm text-gray-600">Question</p>
-                <p class="text-2xl font-bold text-gray-900 mt-1">{{ currentQuestionIndex + 1 }}/{{ quiz.questions.length }}</p>
+                <p class="text-2xl font-bold text-gray-900 mt-1">
+                  {{ currentQuestionIndex + 1 }}/{{ quiz.questions.length }}
+                </p>
               </div>
               <div>
                 <p class="text-sm text-gray-600">Time Remaining</p>
-                <p class="text-2xl font-bold text-gray-900 mt-1">{{ timeRemaining }}m</p>
+                <p class="text-2xl font-bold text-gray-900 mt-1">
+                  {{ timeRemaining }}m
+                </p>
               </div>
               <div>
                 <p class="text-sm text-gray-600">Passing Score</p>
-                <p class="text-2xl font-bold text-gray-900 mt-1">{{ quiz.passingScore }}%</p>
+                <p class="text-2xl font-bold text-gray-900 mt-1">
+                  {{ quiz.passingScore }}%
+                </p>
               </div>
               <div>
                 <p class="text-sm text-gray-600">Answered</p>
-                <p class="text-2xl font-bold text-gray-900 mt-1">{{ answeredCount }}/{{ quiz.questions.length }}</p>
+                <p class="text-2xl font-bold text-gray-900 mt-1">
+                  {{ answeredCount }}/{{ quiz.questions.length }}
+                </p>
               </div>
             </div>
           </div>
 
           <!-- Question -->
-          <div class="bg-white rounded-lg shadow-sm p-8 mb-6 border border-gray-200" *ngIf="currentQuestion">
-            <h2 class="text-2xl font-bold text-gray-900 mb-6">{{ currentQuestion.question }}</h2>
+          <div
+            class="bg-white rounded-lg shadow-sm p-8 mb-6 border border-gray-200"
+            *ngIf="currentQuestion"
+          >
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">
+              {{ currentQuestion.question }}
+            </h2>
 
             <!-- Single Choice -->
             <div
-              *ngIf="currentQuestion.type === 'single_choice' || currentQuestion.type === 'true_false'"
+              *ngIf="
+                currentQuestion.type === 'single_choice' ||
+                currentQuestion.type === 'true_false'
+              "
               class="space-y-3"
             >
               <button
                 *ngFor="let option of currentQuestion.options"
                 (click)="selectAnswer(option.id)"
                 [ngClass]="{
-                  'bg-blue-100 border-blue-600': selectedAnswers[currentQuestion.id] === option.id,
-                  'bg-white border-gray-200 hover:border-gray-300': selectedAnswers[currentQuestion.id] !== option.id,
+                  'bg-blue-100 border-blue-600':
+                    selectedAnswers[currentQuestion.id] === option.id,
+                  'bg-white border-gray-200 hover:border-gray-300':
+                    selectedAnswers[currentQuestion.id] !== option.id,
                 }"
                 class="w-full px-4 py-3 text-left border-2 rounded-lg transition-colors"
               >
                 <div class="flex items-center">
                   <div
                     [ngClass]="{
-                      'bg-blue-600': selectedAnswers[currentQuestion.id] === option.id,
-                      'bg-white border border-gray-400': selectedAnswers[currentQuestion.id] !== option.id,
+                      'bg-blue-600':
+                        selectedAnswers[currentQuestion.id] === option.id,
+                      'bg-white border border-gray-400':
+                        selectedAnswers[currentQuestion.id] !== option.id,
                     }"
                     class="w-5 h-5 rounded-full mr-4 flex items-center justify-center"
                   >
@@ -92,19 +120,25 @@ import { Quiz, Question, QuizResult } from "../../models";
                       class="w-2 h-2 bg-white rounded-full"
                     ></span>
                   </div>
-                  <span class="text-gray-900 font-medium">{{ option.text }}</span>
+                  <span class="text-gray-900 font-medium">{{
+                    option.text
+                  }}</span>
                 </div>
               </button>
             </div>
 
             <!-- Multiple Choice -->
-            <div *ngIf="currentQuestion.type === 'multiple_choice'" class="space-y-3">
+            <div
+              *ngIf="currentQuestion.type === 'multiple_choice'"
+              class="space-y-3"
+            >
               <button
                 *ngFor="let option of currentQuestion.options"
                 (click)="toggleMultipleAnswer(option.id)"
                 [ngClass]="{
                   'bg-blue-100 border-blue-600': isMultipleSelected(option.id),
-                  'bg-white border-gray-200 hover:border-gray-300': !isMultipleSelected(option.id),
+                  'bg-white border-gray-200 hover:border-gray-300':
+                    !isMultipleSelected(option.id),
                 }"
                 class="w-full px-4 py-3 text-left border-2 rounded-lg transition-colors"
               >
@@ -112,7 +146,9 @@ import { Quiz, Question, QuizResult } from "../../models";
                   <div
                     [ngClass]="{
                       'bg-blue-600': isMultipleSelected(option.id),
-                      'bg-white border border-gray-400': !isMultipleSelected(option.id),
+                      'bg-white border border-gray-400': !isMultipleSelected(
+                        option.id
+                      ),
                     }"
                     class="w-5 h-5 rounded mr-4 flex items-center justify-center"
                   >
@@ -129,13 +165,18 @@ import { Quiz, Question, QuizResult } from "../../models";
                       />
                     </svg>
                   </div>
-                  <span class="text-gray-900 font-medium">{{ option.text }}</span>
+                  <span class="text-gray-900 font-medium">{{
+                    option.text
+                  }}</span>
                 </div>
               </button>
             </div>
 
             <!-- Short Answer -->
-            <div *ngIf="currentQuestion.type === 'short_answer'" class="space-y-3">
+            <div
+              *ngIf="currentQuestion.type === 'short_answer'"
+              class="space-y-3"
+            >
               <input
                 type="text"
                 [(ngModel)]="selectedAnswers[currentQuestion.id]"
@@ -153,7 +194,10 @@ import { Quiz, Question, QuizResult } from "../../models";
                 💡 Show Hint
               </button>
             </div>
-            <div *ngIf="currentQuestion.hint && showHint" class="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+            <div
+              *ngIf="currentQuestion.hint && showHint"
+              class="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg"
+            >
               <p class="text-yellow-800 font-medium">Hint:</p>
               <p class="text-yellow-700 mt-2">{{ currentQuestion.hint }}</p>
             </div>
@@ -193,8 +237,10 @@ import { Quiz, Question, QuizResult } from "../../models";
                 (click)="goToQuestion(i)"
                 [ngClass]="{
                   'bg-blue-600 text-white': i === currentQuestionIndex,
-                  'bg-green-100 text-green-700 border-green-300': selectedAnswers[question.id] && i !== currentQuestionIndex,
-                  'bg-gray-100 text-gray-700 border-gray-300': !selectedAnswers[question.id] && i !== currentQuestionIndex,
+                  'bg-green-100 text-green-700 border-green-300':
+                    selectedAnswers[question.id] && i !== currentQuestionIndex,
+                  'bg-gray-100 text-gray-700 border-gray-300':
+                    !selectedAnswers[question.id] && i !== currentQuestionIndex,
                 }"
                 class="aspect-square flex items-center justify-center rounded border-2 font-semibold hover:opacity-80 transition-opacity"
               >
@@ -295,7 +341,10 @@ export class QuizComponent implements OnInit {
   }
 
   nextQuestion(): void {
-    if (this.quiz && this.currentQuestionIndex < this.quiz.questions.length - 1) {
+    if (
+      this.quiz &&
+      this.currentQuestionIndex < this.quiz.questions.length - 1
+    ) {
       this.currentQuestionIndex++;
       this.showHint = false;
     }
@@ -334,7 +383,13 @@ export class QuizComponent implements OnInit {
     };
 
     this.router.navigate(
-      ["/student/courses", this.route.snapshot.params["courseId"], "quiz", this.quiz.id, "results"],
+      [
+        "/student/courses",
+        this.route.snapshot.params["courseId"],
+        "quiz",
+        this.quiz.id,
+        "results",
+      ],
       { state: { result } },
     );
   }
@@ -359,15 +414,17 @@ export class QuizComponent implements OnInit {
     if (!userAnswer) return false;
 
     if (question.type === "single_choice") {
-      return question.options?.some(
-        (opt) => opt.id === userAnswer && opt.isCorrect,
-      ) || false;
+      return (
+        question.options?.some(
+          (opt) => opt.id === userAnswer && opt.isCorrect,
+        ) || false
+      );
     }
 
     if (question.type === "multiple_choice") {
-      const correctIds = question.options
-        ?.filter((opt) => opt.isCorrect)
-        .map((opt) => opt.id) || [];
+      const correctIds =
+        question.options?.filter((opt) => opt.isCorrect).map((opt) => opt.id) ||
+        [];
       if (!Array.isArray(userAnswer)) return false;
       return (
         userAnswer.length === correctIds.length &&
@@ -380,8 +437,12 @@ export class QuizComponent implements OnInit {
     }
 
     if (question.type === "short_answer") {
-      const userStr = typeof userAnswer === "string" ? userAnswer.toLowerCase() : "";
-      const correctStr = typeof question.correctAnswer === "string" ? question.correctAnswer.toLowerCase() : "";
+      const userStr =
+        typeof userAnswer === "string" ? userAnswer.toLowerCase() : "";
+      const correctStr =
+        typeof question.correctAnswer === "string"
+          ? question.correctAnswer.toLowerCase()
+          : "";
       return userStr === correctStr;
     }
 

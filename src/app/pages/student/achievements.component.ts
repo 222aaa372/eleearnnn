@@ -33,19 +33,31 @@ interface Badge {
 
         <!-- Stats -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-blue-600">
+          <div
+            class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-blue-600"
+          >
             <p class="text-gray-600 text-sm font-medium">Certificates Earned</p>
-            <p class="text-4xl font-bold text-gray-900 mt-2">{{ certificates.length }}</p>
+            <p class="text-4xl font-bold text-gray-900 mt-2">
+              {{ certificates.length }}
+            </p>
           </div>
 
-          <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-purple-600">
+          <div
+            class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-purple-600"
+          >
             <p class="text-gray-600 text-sm font-medium">Badges Unlocked</p>
-            <p class="text-4xl font-bold text-gray-900 mt-2">{{ badges.length }}</p>
+            <p class="text-4xl font-bold text-gray-900 mt-2">
+              {{ badges.length }}
+            </p>
           </div>
 
-          <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-green-600">
+          <div
+            class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-green-600"
+          >
             <p class="text-gray-600 text-sm font-medium">Courses Completed</p>
-            <p class="text-4xl font-bold text-gray-900 mt-2">{{ completedCourses }}</p>
+            <p class="text-4xl font-bold text-gray-900 mt-2">
+              {{ completedCourses }}
+            </p>
           </div>
         </div>
 
@@ -53,7 +65,10 @@ interface Badge {
         <div class="mb-12">
           <h2 class="text-3xl font-bold text-gray-900 mb-6">Certificates</h2>
 
-          <div *ngIf="certificates.length === 0" class="bg-white rounded-lg shadow-sm p-12 text-center border border-gray-200">
+          <div
+            *ngIf="certificates.length === 0"
+            class="bg-white rounded-lg shadow-sm p-12 text-center border border-gray-200"
+          >
             <svg
               class="mx-auto h-12 w-12 text-gray-400 mb-4"
               fill="none"
@@ -67,7 +82,9 @@ interface Badge {
                 d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <h3 class="text-lg font-medium text-gray-900">No certificates yet</h3>
+            <h3 class="text-lg font-medium text-gray-900">
+              No certificates yet
+            </h3>
             <p class="text-gray-600 mt-2">
               Complete courses and pass all quizzes to earn certificates
             </p>
@@ -81,22 +98,30 @@ interface Badge {
               *ngFor="let cert of certificates"
               class="bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow group cursor-pointer"
             >
-              <div class="p-6 text-white h-64 flex flex-col justify-between relative">
+              <div
+                class="p-6 text-white h-64 flex flex-col justify-between relative"
+              >
                 <!-- Certificate Design -->
                 <div>
                   <div class="flex items-center justify-between mb-4">
                     <span class="text-4xl">🎖️</span>
-                    <span class="text-xs font-semibold bg-white bg-opacity-20 px-3 py-1 rounded-full">
+                    <span
+                      class="text-xs font-semibold bg-white bg-opacity-20 px-3 py-1 rounded-full"
+                    >
                       Certified
                     </span>
                   </div>
-                  <h3 class="text-2xl font-bold">{{ getCourseName(cert.courseId) }}</h3>
+                  <h3 class="text-2xl font-bold">
+                    {{ getCourseName(cert.courseId) }}
+                  </h3>
                 </div>
 
                 <!-- Details -->
                 <div class="border-t border-white border-opacity-30 pt-4">
                   <p class="text-sm opacity-90">Issued on</p>
-                  <p class="font-semibold">{{ cert.issuedAt | date: "MMM dd, yyyy" }}</p>
+                  <p class="font-semibold">
+                    {{ cert.issuedAt | date: "MMM dd, yyyy" }}
+                  </p>
                 </div>
 
                 <!-- Overlay Actions -->
@@ -125,7 +150,10 @@ interface Badge {
         <div class="mb-12">
           <h2 class="text-3xl font-bold text-gray-900 mb-6">Badges</h2>
 
-          <div *ngIf="badges.length === 0" class="bg-white rounded-lg shadow-sm p-12 text-center border border-gray-200">
+          <div
+            *ngIf="badges.length === 0"
+            class="bg-white rounded-lg shadow-sm p-12 text-center border border-gray-200"
+          >
             <svg
               class="mx-auto h-12 w-12 text-gray-400 mb-4"
               fill="none"
@@ -145,37 +173,56 @@ interface Badge {
             </p>
           </div>
 
-          <div *ngIf="badges.length > 0" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+          <div
+            *ngIf="badges.length > 0"
+            class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6"
+          >
             <div
               *ngFor="let badge of badges"
               class="text-center p-6 bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow group"
             >
-              <div class="text-6xl mb-3 group-hover:scale-125 transition-transform">{{ badge.icon }}</div>
-              <h3 class="font-bold text-gray-900 text-sm mb-1">{{ badge.name }}</h3>
+              <div
+                class="text-6xl mb-3 group-hover:scale-125 transition-transform"
+              >
+                {{ badge.icon }}
+              </div>
+              <h3 class="font-bold text-gray-900 text-sm mb-1">
+                {{ badge.name }}
+              </h3>
               <p class="text-xs text-gray-600 mb-3">{{ badge.description }}</p>
-              <p class="text-xs text-gray-500">{{ badge.earnedAt | date: "MMM yyyy" }}</p>
+              <p class="text-xs text-gray-500">
+                {{ badge.earnedAt | date: "MMM yyyy" }}
+              </p>
             </div>
           </div>
         </div>
 
         <!-- Progress Summary -->
         <div class="bg-white rounded-lg shadow-sm p-8 border border-gray-200">
-          <h2 class="text-2xl font-bold text-gray-900 mb-6">Progress Summary</h2>
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">
+            Progress Summary
+          </h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <p class="text-gray-600 font-medium mb-3">Learning Journey</p>
               <div class="space-y-2">
                 <div class="flex justify-between text-sm">
                   <span class="text-gray-600">Total Courses Enrolled</span>
-                  <span class="font-semibold text-gray-900">{{ totalEnrolled }}</span>
+                  <span class="font-semibold text-gray-900">{{
+                    totalEnrolled
+                  }}</span>
                 </div>
                 <div class="flex justify-between text-sm">
                   <span class="text-gray-600">Courses in Progress</span>
-                  <span class="font-semibold text-gray-900">{{ inProgress }}</span>
+                  <span class="font-semibold text-gray-900">{{
+                    inProgress
+                  }}</span>
                 </div>
                 <div class="flex justify-between text-sm">
                   <span class="text-gray-600">Courses Completed</span>
-                  <span class="font-semibold text-gray-900">{{ completedCourses }}</span>
+                  <span class="font-semibold text-gray-900">{{
+                    completedCourses
+                  }}</span>
                 </div>
               </div>
             </div>
@@ -184,7 +231,9 @@ interface Badge {
               <div class="space-y-2">
                 <div class="flex justify-between text-sm">
                   <span class="text-gray-600">Average Progress</span>
-                  <span class="font-semibold text-gray-900">{{ averageProgress }}%</span>
+                  <span class="font-semibold text-gray-900"
+                    >{{ averageProgress }}%</span
+                  >
                 </div>
                 <div class="flex justify-between text-sm">
                   <span class="text-gray-600">Certificates/Courses</span>
@@ -194,7 +243,9 @@ interface Badge {
                 </div>
                 <div class="flex justify-between text-sm">
                   <span class="text-gray-600">Total Badges</span>
-                  <span class="font-semibold text-gray-900">{{ badges.length }}</span>
+                  <span class="font-semibold text-gray-900">{{
+                    badges.length
+                  }}</span>
                 </div>
               </div>
             </div>
