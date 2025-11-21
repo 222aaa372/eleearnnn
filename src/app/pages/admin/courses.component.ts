@@ -419,6 +419,7 @@ export class AdminCoursesComponent implements OnInit {
   selectedCategory: string = "";
   selectedDifficulty: string = "";
   selectedStatus: string = "";
+  viewMode: "list" | "table" = "table";
 
   // Form Modal
   showFormModal = false;
@@ -433,9 +434,22 @@ export class AdminCoursesComponent implements OnInit {
   constructor(private coursesService: CoursesService) {}
 
   ngOnInit(): void {
+    this.loadViewMode();
     this.loadCourses();
     this.loadCategories();
     this.loadStats();
+  }
+
+  loadViewMode(): void {
+    const savedViewMode = localStorage.getItem("courseViewMode");
+    if (savedViewMode === "list" || savedViewMode === "table") {
+      this.viewMode = savedViewMode;
+    }
+  }
+
+  toggleViewMode(mode: "list" | "table"): void {
+    this.viewMode = mode;
+    localStorage.setItem("courseViewMode", mode);
   }
 
   loadCourses(): void {
