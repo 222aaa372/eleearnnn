@@ -47,7 +47,7 @@ import { Course, Quiz } from "../../models";
                     *ngIf="!course.thumbnail"
                     class="w-full h-full flex items-center justify-center text-white text-6xl"
                   >
-                    📚
+                    ���
                   </div>
                 </div>
 
@@ -379,7 +379,12 @@ export class CourseDetailComponent implements OnInit {
   }
 
   enrollCourse(): void {
-    if (!this.currentUser || !this.course) return;
+    if (!this.currentUser) {
+      this.router.navigate(["/login"]);
+      return;
+    }
+
+    if (!this.course) return;
 
     this.isEnrolling = true;
     this.enrollmentService
