@@ -47,7 +47,7 @@ import { Course, Quiz } from "../../models";
                     *ngIf="!course.thumbnail"
                     class="w-full h-full flex items-center justify-center text-white text-6xl"
                   >
-                    ���
+                    📚
                   </div>
                 </div>
 
@@ -91,12 +91,20 @@ import { Course, Quiz } from "../../models";
                     </div>
 
                     <button
-                      *ngIf="!isEnrolled"
+                      *ngIf="!isEnrolled && currentUser"
                       (click)="enrollCourse()"
                       [disabled]="isEnrolling"
                       class="w-full mt-6 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {{ isEnrolling ? "Enrolling..." : "Enroll Now" }}
+                    </button>
+
+                    <button
+                      *ngIf="!isEnrolled && !currentUser"
+                      (click)="enrollCourse()"
+                      class="w-full mt-6 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+                    >
+                      Sign In to Enroll
                     </button>
 
                     <button
