@@ -96,6 +96,13 @@ export const routes: Routes = [
       // Public Routes
       { path: "courses", component: CoursesComponent },
       {
+        path: "courses/:id",
+        loadComponent: () =>
+          import("./pages/student/course-detail.component").then(
+            (m) => m.CourseDetailComponent,
+          ),
+      },
+      {
         path: "profile",
         component: PlaceholderComponent,
         canActivate: [AuthGuard],
